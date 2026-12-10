@@ -3,13 +3,13 @@
   <img alt="plinkfx: game sound effects as code" src="https://cdn.jsdelivr.net/gh/maximilianfeix/plinkfx@main/brand/banners/readme-light.svg" width="100%">
 </picture>
 
-**<!-- count -->274<!-- /count --> game sound effects, written as code.** Coins, jumps, hits, lasers, explosions,
+**<!-- count -->303<!-- /count --> game sound effects, written as code.** Coins, jumps, hits, lasers, explosions,
 UI clicks and the rest of what a game needs, each one a few readable numbers that a 3.1 kB player turns into sound.
 CC0, no audio files, no account.
 
 <a href="https://maximilianfeix.github.io/plinkfx/"><img src="https://cdn.jsdelivr.net/gh/maximilianfeix/plinkfx@main/docs/media/gallery.gif" alt="The plinkfx gallery: clicking tiles plays coin, jump, laser, explosion and more; each tile shows its waveform" width="100%"></a>
 
-**[▶ Hear all <!-- count -->274<!-- /count --> in your browser](https://maximilianfeix.github.io/plinkfx/)** (one click per sound, tweak any of them and share the link) · [play the 30-second demo game](https://maximilianfeix.github.io/plinkfx/game.html) · [watch the 30 s video with sound](https://github.com/maximilianfeix/plinkfx/blob/main/docs/media/hero-16x9.mp4)
+**[▶ Hear all <!-- count -->303<!-- /count --> in your browser](https://maximilianfeix.github.io/plinkfx/)** (one click per sound, tweak any of them and share the link) · [play the 30-second demo game](https://maximilianfeix.github.io/plinkfx/game.html) · [watch the 30 s video with sound](https://github.com/maximilianfeix/plinkfx/blob/main/docs/media/hero-16x9.mp4)
 
 ```bash
 npm i plinkfx
@@ -27,7 +27,7 @@ sound like a loop.
 <details>
 <summary>More ways to play: options, game setup, tree-shaking, your own sound</summary>
 
-**By name** (every sound included, 23.8 kB gzipped):
+**By name** (every sound included, 26.0 kB gzipped):
 
 ```js
 import { play, volume, muted } from "plinkfx";
@@ -52,7 +52,7 @@ play("explosion", { voices: 2 });           // keep the mix clear
 play("click", { cooldown: 0, voices: 16 }); // off
 ```
 
-**Loops**: `rain-loop`, `wind-loop`, `engine-idle` and `force-field` are seamless and loop until you stop
+**Loops**: `rain-loop`, `wind-loop`, `cricket-loop`, `fire-loop`, `engine-idle` and `force-field` are seamless and loop until you stop
 them. `play()` returns a voice you can stop (with a fade) or bend:
 
 ```js
@@ -145,22 +145,28 @@ const useSfx = (name) => useCallback((opts) => play(name, opts), [name]);
 <!-- catalog -->
 | Category | Sounds | Examples |
 |---|---:|---|
-| UI | 32 | `click` `click-soft` `toggle-on` `confirm` `error` `notify` `swipe` `plink` |
+| UI | 36 | `click` `pause` `unpause` `save` `inventory` `confirm` `error` `plink` |
 | Pickups | 19 | `coin` `coin-double` `coin-bag` `gem` `key` `heart` `ka-ching` |
 | Jump & land | 12 | `jump` `jump-double` `jump-cartoon` `land` `land-heavy` `spring` |
-| Hits | 20 | `hit` `hit-heavy` `punch` `hurt` `enemy-die` `sword-hit` `block` `crit` |
+| Hits | 21 | `hit` `hit-heavy` `punch` `whip` `hurt` `sword-hit` `block` `crit` |
 | Explosions | 10 | `explosion` `explosion-big` `explosion-retro` `firework` `implosion` |
 | Power-ups | 12 | `powerup` `level-up` `extra-life` `shield-on` `heal` `charge-up` |
-| Shots & lasers | 21 | `laser` `blaster` `zap` `pew` `gunshot` `ricochet` `bow-twang` `reload` |
+| Shots & lasers | 22 | `laser` `blaster` `zap` `gunshot` `cannon` `bow-twang` `reload` |
 | Footsteps | 12 | `step-grass` `step-stone` `step-wood` `step-metal` `step-snow` `step-water` |
 | Magic | 13 | `sparkle` `spell-cast` `fireball` `ice` `teleport` `harp` `lightning` |
 | Alerts | 13 | `alarm` `warning` `low-health` `heartbeat` `countdown` `radar-ping` |
 | Jingles | 11 | `victory` `checkpoint` `level-complete` `game-over` `secret-found` `achievement` |
-| Doors & mechanics | 10 | `door-open` `door-heavy` `lock-open` `chest-open` `lever` `ratchet` |
-play("combo-chain", { rate: 2 ** (n / 12) }); // n-th combo step, a semitone higher each
-| World | 13 | `whoosh` `swing` `splash` `water-drop` `wind` `glass-break` `engine-idle` (loop) `force-field` (loop) |
-| Creatures | 9 | `bat-flap` `slime-blob` `growl-small` `ghost-moan` `bee-buzz` `voice-babble` |
-| Nature | 8 | `thunder-far` `rain-drop` `bird-chirp` `frog-croak` `stone-drop` `rain-loop` (loop) `wind-loop` (loop) |
+| Doors & mechanics | 11 | `door-open` `door-heavy` `ladder` `lock-open` `chest-open` `lever` |
+| World | 20 | `whoosh` `swim` `splash` `glass-break` `fire-loop` (loop) `engine-idle` (loop) |
+| Creatures | 16 | `bat-flap` `owl-hoot` `wolf-howl` `snake-hiss` `ghost-moan` `voice-babble` |
+| Nature | 13 | `thunder-far` `bird-chirp` `cricket-loop` (loop) `rain-loop` (loop) `wind-loop` (loop) |
+| Cards & casino | 9 | `card-flip` `card-shuffle` `chip-stack` `dice-roll` `jackpot` |
+| Vehicles | 14 | `engine-start` `gear-shift` `horn-truck` `tire-skid` `car-pass` `boost` |
+| Horror | 7 | `jumpscare` `dread-drone` `whisper` `horror-sting` `music-box` |
+| Farm & crafting | 12 | `axe-chop` `hammer-hit` `saw-cut` `drill` `harvest` `fish-bite` |
+| Sci-fi & tech | 8 | `computer-beep` `scan` `access-granted` `door-slide` `glitch` |
+| Puzzle | 6 | `swap` `match` `combo-chain` `line-clear` `merge` |
+| Sports | 6 | `whistle` `bounce` `ball-kick` `net-swish` `crowd-cheer` `racquet` |
 <!-- /catalog -->
 
 Every sound with a one-line description: `npx plinkfx list`, or the [gallery](https://maximilianfeix.github.io/plinkfx/).
@@ -189,7 +195,7 @@ Each sound in the gallery also has a "download .wav" button. Ready-made players 
 
 ### One audio sprite (Phaser, Howler)
 
-For the web, one file with every sound means one request instead of 274:
+For the web, one file with every sound means one request instead of <!-- count -->303<!-- /count -->:
 
 ```bash
 npx plinkfx export public/sfx --sprite --format both           # all sounds, 0.1 s of silence between them
@@ -315,9 +321,9 @@ sfxr (DrPetter, 2007) started this genre, and these are the tools most people re
 | | **plinkfx** | [ZzFX](https://github.com/KilledByAPixel/ZzFX) | [jsfxr](https://github.com/chr15m/jsfxr) | [Kenney audio packs](https://kenney.nl/assets/category:Audio) |
 |---|---|---|---|---|
 | What it is | named sound library as code | tiny synth + designer | sfxr port: generator + library | WAV/OGG asset packs |
-| Size (gzip) | 3.1 kB player, 23.8 kB with all sounds | ~1.3 kB | ~6.3 kB | no code, files |
+| Size (gzip) | 3.1 kB player, 26.0 kB with all sounds | ~1.3 kB | ~6.3 kB | no code, files |
 | Licence | CC0 sounds, MIT code | MIT | Unlicense | CC0 |
-| Named sounds | <!-- count -->274<!-- /count --> | 4 examples, random generators | random generators per category | many, generic file names |
+| Named sounds | <!-- count -->303<!-- /count --> | 4 examples, random generators | random generators per category | many, generic file names |
 | Matched loudness | yes, measured in tests | no | no | not stated |
 | Same input, same samples | yes, seeded and hash-tested | only with randomness set to 0 | per saved parameter set | fixed files |
 | Variations | 4 seeded takes per sound | edit or randomise | mutate | separate files |

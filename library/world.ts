@@ -30,6 +30,27 @@ export default def("world", {
       { wave: "noise", bp: 3200, q: 3, a: 0.02, h: 3.48, d: 0, gain: 0.05 },
     ],
   }],
+  "fire-loop": ["Campfire, seamless loop", {
+    loop: true,
+    vary: 0,
+    varyF: 1.2,
+    varyG: 0.6,
+    layers: [
+      { wave: "brown", lp: 400, a: 0.02, h: 3.48, d: 0, gain: 0.55 },
+      { wave: "pink", bp: 900, q: 0.7, a: 0.02, h: 3.48, d: 0, gain: 0.22 },
+      // Pops sit clear of the 0.25 s crossfade at both ends of the loop.
+      ...[0.4, 0.62, 0.88, 1.15, 1.33, 1.6, 1.78, 2.05, 2.28, 2.55, 2.72].map((at, i) => ({
+        wave: "noise" as const,
+        bp: 1800 + (i % 4) * 500,
+        q: 1.4,
+        at,
+        a: 0.001,
+        d: 0.016 + (i % 3) * 0.004,
+        shape: -5,
+        gain: 0.35 + (i % 3) * 0.12,
+      })),
+    ],
+  }],
   whoosh: ["Medium whoosh for dashes and swings", {
     varyF: 3,
     varyG: 1.5,
@@ -160,6 +181,16 @@ export default def("world", {
     layers: [
       { wave: "brown", lp: 700, lpTo: 200, a: 0.01, h: 0.2, d: 0.6, shape: -3, drive: 1 },
       ...Array.from({ length: 10 }, (_, i) => ({ wave: "modal" as const, freq: 300 + (i * 173) % 500, modes: [1, 2.6, 4.9], at: i * 0.06 + (i % 3) * 0.012, a: 0.002, d: 0.06, shape: -6, gain: 0.8 - i * 0.05 })),
+    ],
+  }],
+  swim: ["One swim stroke: reach, pull and a splash", {
+    vary: 0.5,
+    varyF: 2,
+    layers: [
+      { wave: "pink", bp: 550, bpTo: 1400, q: 1, a: 0.05, d: 0.1, shape: -3, gain: 0.4 },
+      { wave: "noise", lp: 800, at: 0.11, a: 0.01, d: 0.18, shape: -4, gain: 0.7 },
+      { wave: "sine", freq: 130, to: 65, at: 0.11, a: 0.008, d: 0.12, shape: -4, gain: 0.3 },
+      { wave: "noise", bp: 2400, q: 1, at: 0.15, a: 0.006, d: 0.12, shape: -4, gain: 0.32 },
     ],
   }],
   ignite: ["Torch or fire ignites: whoomph", {

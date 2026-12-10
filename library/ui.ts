@@ -213,4 +213,36 @@ export default def("ui", {
       { wave: "noise", bp: 3500, q: 2, at: 0.2, a: 0.001, d: 0.02, shape: -5, gain: 0.4 },
     ],
   }],
+  pause: ["Pause: a soft drop, the game steps back", {
+    vary: 0.12,
+    layers: [
+      { wave: "sine", freq: 740, to: 370, curve: 2, a: 0.006, d: 0.16, shape: -4 },
+      { wave: "triangle", freq: 370, to: 220, curve: 2, a: 0.006, d: 0.14, shape: -4, gain: 0.4 },
+      { wave: "noise", bp: 1800, q: 2, at: 0.012, a: 0.001, d: 0.012, shape: -6, gain: 0.22 },
+    ],
+  }],
+  unpause: ["Unpause: a soft rise, the game steps forward", {
+    vary: 0.12,
+    layers: [
+      { wave: "sine", freq: 370, to: 740, curve: 0.7, a: 0.01, d: 0.16, shape: -4 },
+      { wave: "triangle", freq: 220, to: 370, a: 0.01, d: 0.14, shape: -4, gain: 0.35 },
+    ],
+  }],
+  save: ["Game saved: two quiet notes", {
+    vary: 0.08,
+    verb: [0.2, 0.1],
+    layers: [
+      { wave: "sine", freq: 880, a: 0.005, h: 0.05, d: 0.12, shape: -3 },
+      { wave: "sine", freq: 1175, at: 0.09, a: 0.005, h: 0.06, d: 0.22, shape: -3, gain: 0.85 },
+    ],
+  }],
+  inventory: ["Open a pack: cloth rustle and a buckle", {
+    vary: 0.6,
+    varyF: 2,
+    layers: [
+      { wave: "noise", bp: 1600, bpTo: 3400, q: 0.8, a: 0.03, d: 0.14, shape: -3, gain: 0.55 },
+      { wave: "pink", lp: 900, a: 0.02, d: 0.1, shape: -3, gain: 0.3 },
+      { wave: "modal", freq: 880, modes: [1, 2.4, 5.1], at: 0.1, a: 0.001, d: 0.05, shape: -5, gain: 0.35 },
+    ],
+  }],
 });

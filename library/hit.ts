@@ -171,6 +171,17 @@ export default def("hit", {
       { wave: "modal", freq: 1700, modes: [1, 2.756, 5.404], at: 0.3, a: 0.001, d: 0.7, shape: -3, gain: 0.4 },
     ],
   }],
+  whip: ["Whip crack: a rising swish and a snap", {
+    vary: 0.4,
+    varyF: 2,
+    varyG: 1,
+    layers: [
+      { wave: "noise", bp: 900, bpTo: 4200, q: 1.2, a: 0.03, d: 0.07, shape: 1, gain: 0.35 },
+      { wave: "noise", bp: 2800, q: 1.2, at: 0.08, a: 0.001, d: 0.04, shape: -4, drive: 1, gain: 0.45 },
+      { wave: "pink", lp: 2000, lpTo: 600, at: 0.08, a: 0.002, h: 0.04, d: 0.16, shape: -3, drive: 1.4, gain: 1 },
+      { wave: "sine", freq: 140, to: 55, at: 0.08, a: 0.002, d: 0.18, shape: -3, drive: 1, gain: 0.55 },
+    ],
+  }],
   "body-fall": ["Body hits the floor", {
     varyF: 2,
     varyG: 1.5,

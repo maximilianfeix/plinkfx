@@ -88,6 +88,17 @@ export default def("mechanic", {
       { wave: "modal" as const, freq: 2600, modes: [1, 2.76, 5.4], at, a: 0.001, d: 0.03, shape: -5, gain: 0.3 },
     ]),
   }],
+  ladder: ["Climb one rung: wood knock and a scuff", {
+    vary: 1.2,
+    varyF: 2,
+    varyG: 1.5,
+    layers: [
+      { wave: "noise", bp: 1600, q: 1.4, a: 0.001, d: 0.02, shape: -5, gain: 0.6 },
+      { wave: "modal", freq: 180, modes: [1, 2.32, 4.25, 6.63], a: 0.001, d: 0.22, shape: -4, drive: 1, gain: 1.1 },
+      { wave: "pink", lp: 900, lpTo: 300, a: 0.001, d: 0.14, shape: -4, drive: 1.4, gain: 0.9 },
+      { wave: "sine", freq: 120, to: 60, a: 0.001, d: 0.12, shape: -4, gain: 0.4 },
+    ],
+  }],
   machine: ["Machine starts up and hums", {
     vary: 0.6, varyF: 2, varyG: 1,
     layers: [

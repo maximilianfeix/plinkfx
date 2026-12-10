@@ -23,5 +23,6 @@ import horror from "./horror.ts";
 import farm from "./farm.ts";
 import scifi from "./scifi.ts";
 import puzzle from "./puzzle.ts";
+import sports from "./sports.ts";
 
-export const library: Entry[] = [...ui, ...pickup, ...jump, ...hit, ...explosion, ...powerup, ...shoot, ...footstep, ...magic, ...alert, ...jingle, ...mechanic, ...world, ...creature, ...nature, ...card, ...vehicle, ...horror, ...farm, ...scifi, ...puzzle];
+export const library: Entry[] = [...ui, ...pickup, ...jump, ...hit, ...explosion, ...powerup, ...shoot, ...footstep, ...magic, ...alert, ...jingle, ...mechanic, ...world, ...creature, ...nature, ...card, ...vehicle, ...horror, ...farm, ...scifi, ...puzzle, ...sports];

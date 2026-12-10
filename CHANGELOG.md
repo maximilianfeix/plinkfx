@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+**303 sounds in 22 categories** (was 274 in 21).
+
+- New category: **sports** (whistle, bounce, ball-kick, net-swish, crowd-cheer, racquet).
+- Vehicles, for the sounds racing games were still missing: gear-shift, horn-truck, car-door, backup-beep, car-pass, engine-stop, tire-skid.
+- Also: pause, unpause, save, inventory, whip, cannon, ladder, swim, hammer-hit, saw-cut, drill, owl-hoot, snake-hiss, wolf-howl.
+- Two more seamless loops: `cricket-loop` and `fire-loop`. Music stays out of scope.
+- CLI: `plinkfx zzfx <sound>` prints the closest [ZzFXMicro](https://github.com/KilledByAPixel/ZzFX) array for a one-oscillator sound, and exits 1 when that would drop part of the sound (extra layers, filters, FM, and the rest). The array is stdout; the reason is stderr.
+- Gallery: sounds are grouped under category headings, each tile shows its length, the filter bar stays put while you scroll, and the code panel has a zzfx tab. A surprise button plays one sound from whatever is on screen.
+- The English catalogue table in the README lists every category again. `npm run bake` rewrites the `<!-- count -->` markers. The player stays 3.1 kB gzip; the full bundle is 26.0 kB with all 303 sounds.
+
 ## 0.3.0 (2026-11-15)
 
 **274 sounds in 21 categories** (was 180 in 15), **a protective player, and loops.**

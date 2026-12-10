@@ -8,7 +8,7 @@
  *   node scripts/bake.ts --only=ui  limit the reels to one category or sound
  */
 import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { CATEGORIES, library } from "../library/index.ts";
 import { render } from "../src/core/synth.ts";
 import { wav } from "../src/core/wav.ts";
@@ -116,6 +116,12 @@ writeFileSync("library/catalog.gen.json", JSON.stringify({ categories: CATEGORIE
 
 const counts = Object.keys(CATEGORIES).map((c) => `${c} ${catalog.filter((s) => s.cat == c).length}`);
 console.log(`baked ${catalog.length} sounds: ${counts.join(", ")}`);
+// <!-- count --> markers in the READMEs stay equal to the catalogue. The tables are checked by tests.
+for (const file of ["README.md", "README.zh-CN.md"]) {
+  const src = readFileSync(file, "utf8");
+  const next = src.replace(/<!-- count -->\d+<!-- \/count -->/g, `<!-- count -->${catalog.length}<!-- /count -->`);
+  if (next != src) writeFileSync(file, next);
+}
 if (problems.length) console.log("check:\n  " + problems.join("\n  "));
 
 if (reels) {

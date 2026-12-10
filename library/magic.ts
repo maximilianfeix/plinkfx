@@ -100,6 +100,7 @@ export default def("magic", {
   harp: ["Harp glissando up, for wishes and revelations", {
     vary: 0.05,
     verb: [0.6, 0.3],
-    layers: [0, 2, 4, 7, 9, 12, 14, 16].map((st, i) => ({ wave: "pluck" as const, freq: 392 * 2 ** (st / 12), at: i * 0.055, a: 0.001, d: 1.1, shape: -3, damp: 0.999, blend: 0.47, lp: 4000, gain: 0.8 })),
+    // Rounded so the note stays the same double on every Node version. 392 * 2^(n/12) sits on a float boundary.
+    layers: [0, 2, 4, 7, 9, 12, 14, 16].map((st, i) => ({ wave: "pluck" as const, freq: Number((392 * 2 ** (st / 12)).toPrecision(10)), at: i * 0.055, a: 0.001, d: 1.1, shape: -3, damp: 0.999, blend: 0.47, lp: 4000, gain: 0.8 })),
   }],
 });

@@ -1,4 +1,5 @@
 import { buffer, context, get, render, wav, type Sound } from "../src/index.ts";
+import { formatZzfx, translateZzfx } from "../src/zzfx.ts";
 import catalog from "../library/catalog.gen.json";
 import { edit, isNeutral, NEUTRAL, type Knobs } from "./edit.ts";
 import "./style.css";
@@ -62,7 +63,32 @@ let seed = initial.it ? initial.seed : 0;
 const shared = !!initial.it && (seed > 0 || !isNeutral(knobs));
 let filter: { cat: Cat | "all"; q: string } = { cat: "all", q: "" };
 let hoverPlay = matchMedia("(hover: hover) and (pointer: fine)").matches;
-let tab: "name" | "shake" | "json" = "name";
+let tab: "name" | "shake" | "json" | "zzfx" = "name";
+// One line under a category heading. The heading itself is the title; this says what you come here for.
+const BLURB: Record<string, string> = {
+  ui: "clicks, menus, pause, save",
+  pickup: "coins, loot, food",
+  jump: "hops, landings, springs",
+  hit: "blows, blocks, a whip",
+  explosion: "blasts and their tails",
+  powerup: "rewards and level-ups",
+  shoot: "lasers, guns, a cannon",
+  footstep: "one step, per surface",
+  magic: "spells and sparkle",
+  alert: "alarms, timers, pings",
+  jingle: "short stingers, not music",
+  mechanic: "doors, locks, machines",
+  world: "whooshes, water, fire",
+  creature: "monsters, animals, voices",
+  nature: "weather and the outdoors",
+  card: "cards, chips, slots",
+  vehicle: "engines, horns, tyres",
+  horror: "stings and dread",
+  farm: "tools, crops, wood",
+  scifi: "doors, scans, computers",
+  puzzle: "swaps, matches, clears",
+  sports: "whistles, balls, a cheer",
+};
 const sheetMQ = matchMedia("(max-width: 900px)");
 
 const edited = (): Sound => (isNeutral(knobs) ? get(current.name) : editCache());
@@ -205,16 +231,27 @@ const redrawAll = () => {
 
 // ---------- grid ----------
 const grid = $("#grid");
+const lenOf = (it: Item) => (it.loop ? "loop" : `${it.m.duration < 10 ? it.m.duration.toFixed(2) : it.m.duration.toFixed(1)}s`);
 function buildGrid() {
   const frag = document.createDocumentFragment();
+  let cat = "";
   for (const it of items) {
+    if (it.cat != cat) {
+      cat = it.cat;
+      const h = document.createElement("h2");
+      h.className = "section-h";
+      h.dataset.cat = it.cat;
+      const n = items.filter((s) => s.cat == it.cat).length;
+      h.innerHTML = `<i></i><span>${catalog.categories[it.cat as Cat].title}</span> <b>${n}</b><span class="blurb">${BLURB[it.cat] ?? ""}</span>`;
+      frag.append(h);
+    }
     const b = document.createElement("button");
     b.type = "button";
     b.className = "tile";
     b.dataset.name = it.name;
     b.dataset.cat = it.cat;
     b.title = it.desc;
-    b.innerHTML = `<canvas aria-hidden="true"></canvas><span class="name">${it.name}</span><span class="cat"><i></i>${it.cat}</span>`;
+    b.innerHTML = `<canvas aria-hidden="true"></canvas><span class="name">${it.name}</span><span class="meta"><span class="cat"><i></i>${it.cat}</span><span class="len">${lenOf(it)}</span></span>`;
     frag.append(b);
   }
   grid.append(frag);
@@ -233,6 +270,9 @@ function applyFilter() {
     if (show) n++;
   });
   $("#count").textContent = `${n} sound${n == 1 ? "" : "s"}`;
+  // Headings group the whole library. A search or a single category is one flat list.
+  const grouped = filter.cat == "all" && !q;
+  grid.querySelectorAll<HTMLElement>(".section-h").forEach((h) => (h.hidden = !grouped));
   $("#empty").hidden = n > 0;
   if (!n) $<HTMLAnchorElement>("#empty-suggest").href = suggestUrl({ query: filter.q });
   $("#empty-q").textContent = filter.q || catalog.categories[filter.cat as Cat]?.title.toLowerCase() || "";
@@ -279,9 +319,16 @@ function renderPanel() {
 }
 const label = (k: keyof Knobs, v: number) =>
   k == "pitch" ? `${v > 0 ? "+" : ""}${v} st` : k == "length" ? `${v.toFixed(2)}×` : k == "tone" ? (v == 0 ? "0" : `${v > 0 ? "+" : ""}${v.toFixed(2)}`) : k == "space" ? (v == 0 ? "off" : `${Math.round(v * 100)}%`) : v >= 16 ? "off" : `${v} bit`;
+function zzfxCode(s: Sound) {
+  const r = translateZzfx(s);
+  if (!r.values) return `// not faithful: ${r.drops.join("; ")}\n`;
+  const head = r.drops.length ? `// not faithful: ${r.drops.join("; ")}\n` : r.notes.length ? `// ${r.notes.join("; ")}\n` : "";
+  return `${head}// ZzFXMicro\nzzfx(...${formatZzfx(r.values)});`;
+}
 function code() {
   const id = current.id,
     opt = seed ? `, { variant: ${seed} }` : "";
+  if (tab == "zzfx") return zzfxCode(edited());
   // An edited sound, or the params tab: show the full parameter object, ready to paste.
   if (!isNeutral(knobs) || tab == "json") return `import { play } from "plinkfx/core";\n\nconst ${id} = ${pretty(edited())};\n\nplay(${id}${opt});`;
   if (tab == "shake") return `import { play } from "plinkfx/core";\nimport { ${id} } from "plinkfx/sounds";\n\nplay(${id}${opt});`;
@@ -501,10 +548,27 @@ function init() {
     if (!t || !["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
     e.preventDefault();
     const vis = [...grid.querySelectorAll<HTMLElement>(".tile:not([hidden])")],
-      i = vis.indexOf(t),
-      cols = Math.max(1, vis.filter((x) => x.offsetTop == vis[0].offsetTop).length),
-      j = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + cols, ArrowUp: i - cols, Home: 0, End: vis.length - 1 }[e.key]!;
-    const next = vis[Math.max(0, Math.min(vis.length - 1, j))];
+      i = vis.indexOf(t);
+    let next = t;
+    if (e.key == "Home") next = vis[0];
+    else if (e.key == "End") next = vis[vis.length - 1];
+    else if (e.key == "ArrowRight" || e.key == "ArrowLeft") next = vis[Math.max(0, Math.min(vis.length - 1, i + (e.key == "ArrowRight" ? 1 : -1)))];
+    else {
+      // Up and down follow the screen, so a category heading does not throw the columns off.
+      const r = t.getBoundingClientRect(),
+        x = r.left + r.width / 2,
+        y = r.top + r.height / 2,
+        dir = e.key == "ArrowDown" ? 1 : -1;
+      let best = Infinity;
+      for (const o of vis) {
+        if (o == t) continue;
+        const b = o.getBoundingClientRect(),
+          dy = b.top + b.height / 2 - y;
+        if (dir * dy < r.height * 0.4) continue;
+        const score = Math.abs(dy) + Math.abs(b.left + b.width / 2 - x) * 3;
+        if (score < best) (best = score), (next = o);
+      }
+    }
     next.focus();
     const it = byName.get(next.dataset.name!)!;
     select(it);
@@ -547,6 +611,17 @@ function init() {
   hp.checked = hoverPlay;
   hp.addEventListener("change", () => (hoverPlay = hp.checked));
   $("#install-copy").addEventListener("click", (e) => copy("npm i plinkfx", e.currentTarget as HTMLElement));
+  $("#any").addEventListener("click", () => {
+    const visible = [...grid.querySelectorAll<HTMLElement>(".tile:not([hidden])")]
+      .map((el) => byName.get(el.dataset.name!)!)
+      .filter((it) => it && !it.loop);
+    const pool = visible.length ? visible : items.filter((s) => !s.loop);
+    const it = pool[Math.floor(Math.random() * pool.length)];
+    if (!it) return;
+    greeted = true;
+    select(it, { scroll: true });
+    playItem(it, 0);
+  });
   $(".brand").addEventListener("click", (e) => {
     e.preventDefault();
     greeted = true;

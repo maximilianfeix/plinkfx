@@ -152,6 +152,18 @@ export default def("shoot", {
       ...Array.from({ length: 8 }, (_, i) => ({ wave: "noise" as const, bp: 3000, q: 2, at: 0.06 + i * 0.09, a: 0.001, d: 0.01, shape: -5, gain: 0.3 })),
     ],
   }],
+  cannon: ["Cannon: a deep blast and a rolling tail", {
+    vary: 0.3,
+    varyF: 2,
+    varyG: 1,
+    verb: [0.45, 0.18],
+    layers: [
+      { wave: "noise", hp: 700, a: 0.001, d: 0.045, shape: -5, drive: 1.4 },
+      { wave: "brown", lp: 380, lpTo: 80, a: 0.008, h: 0.06, d: 0.85, shape: -3, drive: 1.1 },
+      { wave: "sine", freq: 68, to: 32, curve: 2, a: 0.002, d: 0.5, shape: -4, drive: 1 },
+      { wave: "noise", bp: 550, q: 0.8, a: 0.01, d: 0.35, shape: -3, gain: 0.35 },
+    ],
+  }],
   "grenade-launch": ["Grenade launcher: hollow thoomp", {
     vary: 0.5,
     varyF: 1.5,

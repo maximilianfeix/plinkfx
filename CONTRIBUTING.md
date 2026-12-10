@@ -25,7 +25,7 @@ Rules:
 
 - Your own parameters only. Don't port presets from other tools unless their licence allows it, and say so.
 - Contributions to `library/` are CC0, everything else MIT. By opening a PR you agree to that.
-- A sound should be under 4 seconds and do one thing. Loops and music are out of scope for now.
+- A sound should be under 4 seconds and do one thing. Music is out of scope. A seamless loop is in scope when it is one texture (rain, a fire, an engine): set `loop: true` the way the existing loops do, and keep it about 3 seconds.
 
 ## Code
 

@@ -28,6 +28,25 @@ export default def("nature", {
       { wave: "noise", bp: 2300, bpTo: 2900, q: 7, at: 0.5, a: 1, d: 1.2, shape: 2, gain: 0.1 },
     ],
   }],
+  "cricket-loop": ["Night crickets, seamless loop", {
+    loop: true,
+    // No pitch spread: the bed has to meet itself at the wrap. Chirps sit clear of the crossfade.
+    vary: 0,
+    varyF: 1,
+    layers: [
+      { wave: "pink", hp: 1800, lp: 7500, a: 0.02, h: 3.48, d: 0, gain: 0.12 },
+      ...[0.42, 0.55, 0.86, 1.02, 1.38, 1.52, 1.9, 2.05, 2.42, 2.58].map((at, i) => ({
+        wave: "sine" as const,
+        freq: i % 2 ? 4100 : 3680,
+        vib: [36, 0.12] as [number, number],
+        at,
+        a: 0.004,
+        d: 0.04,
+        shape: -4,
+        gain: 0.5,
+      })),
+    ],
+  }],
   "thunder-far": ["Distant thunder rolling in", {
     vary: 0.5,
     varyF: 3,

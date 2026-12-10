@@ -66,6 +66,14 @@ export const messageSend: Sound = {"vary":0.3,"varyF":1,"layers":[{"wave":"noise
 export const trash: Sound = {"vary":0.5,"varyF":2,"layers":[{"wave":"noise","bp":2500,"q":1.5,"at":0,"a":0.001,"d":0.025,"shape":-5,"gain":0.6},{"wave":"noise","bp":2900,"q":1.5,"at":0.025,"a":0.001,"d":0.025,"shape":-5,"gain":0.6},{"wave":"noise","bp":3300,"q":1.5,"at":0.045,"a":0.001,"d":0.025,"shape":-5,"gain":0.6},{"wave":"noise","bp":3700,"q":1.5,"at":0.08,"a":0.001,"d":0.025,"shape":-5,"gain":0.6},{"wave":"noise","bp":4100,"q":1.5,"at":0.1,"a":0.001,"d":0.025,"shape":-5,"gain":0.6},{"wave":"sine","freq":500,"to":150,"curve":2,"at":0.12,"a":0.002,"d":0.1,"shape":-4,"gain":0.5},{"wave":"pink","lp":800,"at":0.2,"a":0.001,"d":0.05,"shape":-5,"gain":0.4}],"gain":1.49};
 /** Turn a book or tutorial page */
 export const pageTurn: Sound = {"vary":0.6,"varyF":3,"varyG":1.5,"layers":[{"wave":"noise","bp":2000,"bpTo":5000,"q":0.9,"a":0.08,"d":0.12,"shape":-3,"gain":0.6},{"wave":"pink","bp":1200,"q":1,"a":0.06,"d":0.1,"shape":-3,"gain":0.3},{"wave":"noise","bp":3500,"q":2,"at":0.2,"a":0.001,"d":0.02,"shape":-5,"gain":0.4}],"gain":1.46};
+/** Pause: a soft drop, the game steps back */
+export const pause: Sound = {"vary":0.12,"layers":[{"wave":"sine","freq":740,"to":370,"curve":2,"a":0.006,"d":0.16,"shape":-4},{"wave":"triangle","freq":370,"to":220,"curve":2,"a":0.006,"d":0.14,"shape":-4,"gain":0.4},{"wave":"noise","bp":1800,"q":2,"at":0.012,"a":0.001,"d":0.012,"shape":-6,"gain":0.22}],"gain":0.616};
+/** Unpause: a soft rise, the game steps forward */
+export const unpause: Sound = {"vary":0.12,"layers":[{"wave":"sine","freq":370,"to":740,"curve":0.7,"a":0.01,"d":0.16,"shape":-4},{"wave":"triangle","freq":220,"to":370,"a":0.01,"d":0.14,"shape":-4,"gain":0.35}],"gain":0.617};
+/** Game saved: two quiet notes */
+export const save: Sound = {"vary":0.08,"verb":[0.2,0.1],"layers":[{"wave":"sine","freq":880,"a":0.005,"h":0.05,"d":0.12,"shape":-3},{"wave":"sine","freq":1175,"at":0.09,"a":0.005,"h":0.06,"d":0.22,"shape":-3,"gain":0.85}],"gain":0.23};
+/** Open a pack: cloth rustle and a buckle */
+export const inventory: Sound = {"vary":0.6,"varyF":2,"layers":[{"wave":"noise","bp":1600,"bpTo":3400,"q":0.8,"a":0.03,"d":0.14,"shape":-3,"gain":0.55},{"wave":"pink","lp":900,"a":0.02,"d":0.1,"shape":-3,"gain":0.3},{"wave":"modal","freq":880,"modes":[1,2.4,5.1],"at":0.1,"a":0.001,"d":0.05,"shape":-5,"gain":0.35}],"limit":1,"gain":1.9};
 /** The classic two-note coin, with a little shimmer */
 export const coin: Sound = {"verb":[0.2,0.12],"layers":[{"wave":"square","duty":0.25,"freq":988,"arp":[0,5],"arpRate":0.07,"a":0.001,"h":0.05,"d":0.3,"shape":2.5,"lp":7000},{"wave":"sine","freq":1976,"arp":[0,5],"arpRate":0.07,"a":0.001,"d":0.22,"shape":3,"gain":0.5}],"gain":0.272};
 /** Rounder coin for cosy games */
@@ -166,6 +174,8 @@ export const stab: Sound = {"vary":0.8,"varyF":2,"varyG":1.5,"layers":[{"wave":"
 export const swordClash: Sound = {"vary":0.6,"varyF":1.5,"verb":[0.35,0.2],"layers":[{"wave":"noise","hp":2500,"lp":9000,"a":0.001,"d":0.03,"shape":-5,"drive":0.5},{"wave":"modal","freq":1450,"modes":[1,2.756,5.404],"a":0.001,"d":0.8,"shape":-3,"gain":0.6},{"wave":"metal","freq":1100,"hp":3000,"lp":8000,"a":0.001,"d":0.5,"shape":-4,"gain":0.6},{"wave":"sine","freq":3300,"fm":[1.41,2,0.15],"vib":[7,0.1],"a":0.001,"d":0.7,"shape":-3,"gain":0.2}],"limit":1,"gain":0.66};
 /** Unsheathe a sword: metallic scrape that rings out */
 export const swordDraw: Sound = {"vary":0.4,"verb":[0.3,0.15],"layers":[{"wave":"noise","bp":4000,"bpTo":6500,"q":4,"a":0.05,"h":0.2,"d":0.1,"shape":-3,"gain":0.7},{"wave":"metal","freq":2200,"hp":4000,"a":0.05,"h":0.2,"d":0.1,"gain":0.25},{"wave":"modal","freq":1700,"modes":[1,2.756,5.404],"at":0.3,"a":0.001,"d":0.7,"shape":-3,"gain":0.4}],"gain":0.893};
+/** Whip crack: a rising swish and a snap */
+export const whip: Sound = {"vary":0.4,"varyF":2,"varyG":1,"layers":[{"wave":"noise","bp":900,"bpTo":4200,"q":1.2,"a":0.03,"d":0.07,"shape":1,"gain":0.35},{"wave":"noise","bp":2800,"q":1.2,"at":0.08,"a":0.001,"d":0.04,"shape":-4,"drive":1,"gain":0.45},{"wave":"pink","lp":2000,"lpTo":600,"at":0.08,"a":0.002,"h":0.04,"d":0.16,"shape":-3,"drive":1.4,"gain":1},{"wave":"sine","freq":140,"to":55,"at":0.08,"a":0.002,"d":0.18,"shape":-3,"drive":1,"gain":0.55}],"limit":1,"gain":0.81};
 /** Body hits the floor */
 export const bodyFall: Sound = {"varyF":2,"varyG":1.5,"verb":[0.25,0.1],"layers":[{"wave":"pink","lp":900,"a":0.001,"d":0.1,"shape":-5,"drive":1.5},{"wave":"sine","freq":95,"to":40,"a":0.001,"d":0.25,"shape":-4,"drive":1},{"wave":"pink","lp":700,"at":0.13,"a":0.001,"d":0.07,"shape":-5,"gain":0.5},{"wave":"noise","bp":1600,"q":1,"at":0.13,"a":0.001,"d":0.02,"shape":-5,"gain":0.3}],"limit":1,"gain":0.739};
 /** Mid-size explosion: crack, rumble, tail */
@@ -252,6 +262,8 @@ export const machineGun: Sound = {"vary":0.3,"varyF":1.5,"verb":[0.3,0.12],"laye
 export const shellCasing: Sound = {"vary":1,"varyF":2,"varyG":2,"layers":[{"wave":"modal","freq":3200,"modes":[1,2.756,5.404],"at":0,"a":0.001,"d":0.12,"shape":-5,"gain":1},{"wave":"modal","freq":3450,"modes":[1,2.756,5.404],"at":0.08,"a":0.001,"d":0.12,"shape":-5,"gain":0.7},{"wave":"modal","freq":3700,"modes":[1,2.756,5.404],"at":0.13,"a":0.001,"d":0.12,"shape":-5,"gain":0.4}],"gain":0.527};
 /** Flamethrower burst: roaring hiss */
 export const flamethrower: Sound = {"vary":0.3,"varyF":2,"layers":[{"wave":"noise","bp":1200,"q":0.7,"a":0.05,"h":0.5,"d":0.3,"shape":-3,"drive":1.5},{"wave":"brown","lp":500,"a":0.05,"h":0.5,"d":0.3,"shape":-3,"drive":1,"gain":0.8},{"wave":"noise","bp":3000,"q":2,"at":0.06,"a":0.001,"d":0.01,"shape":-5,"gain":0.3},{"wave":"noise","bp":3000,"q":2,"at":0.15,"a":0.001,"d":0.01,"shape":-5,"gain":0.3},{"wave":"noise","bp":3000,"q":2,"at":0.24,"a":0.001,"d":0.01,"shape":-5,"gain":0.3},{"wave":"noise","bp":3000,"q":2,"at":0.33,"a":0.001,"d":0.01,"shape":-5,"gain":0.3},{"wave":"noise","bp":3000,"q":2,"at":0.42,"a":0.001,"d":0.01,"shape":-5,"gain":0.3},{"wave":"noise","bp":3000,"q":2,"at":0.51,"a":0.001,"d":0.01,"shape":-5,"gain":0.3},{"wave":"noise","bp":3000,"q":2,"at":0.6000000000000001,"a":0.001,"d":0.01,"shape":-5,"gain":0.3},{"wave":"noise","bp":3000,"q":2,"at":0.69,"a":0.001,"d":0.01,"shape":-5,"gain":0.3}],"gain":0.289};
+/** Cannon: a deep blast and a rolling tail */
+export const cannon: Sound = {"vary":0.3,"varyF":2,"varyG":1,"verb":[0.45,0.18],"layers":[{"wave":"noise","hp":700,"a":0.001,"d":0.045,"shape":-5,"drive":1.4},{"wave":"brown","lp":380,"lpTo":80,"a":0.008,"h":0.06,"d":0.85,"shape":-3,"drive":1.1},{"wave":"sine","freq":68,"to":32,"curve":2,"a":0.002,"d":0.5,"shape":-4,"drive":1},{"wave":"noise","bp":550,"q":0.8,"a":0.01,"d":0.35,"shape":-3,"gain":0.35}],"gain":0.315};
 /** Grenade launcher: hollow thoomp */
 export const grenadeLaunch: Sound = {"vary":0.5,"varyF":1.5,"verb":[0.3,0.12],"layers":[{"wave":"sine","freq":220,"to":70,"curve":2,"a":0.001,"d":0.2,"shape":-4,"drive":1.5},{"wave":"noise","bp":700,"q":2,"a":0.001,"d":0.08,"shape":-5,"drive":1},{"wave":"noise","bp":2500,"bpTo":1000,"q":1.5,"at":0.04,"a":0.01,"d":0.25,"shape":-3,"gain":0.3}],"gain":0.601};
 /** Soft step on grass */
@@ -303,7 +315,7 @@ export const summon: Sound = {"verb":[0.7,0.3],"layers":[{"wave":"triangle","fre
 /** Homing magic bolt */
 export const magicMissile: Sound = {"echo":[0.05,0.3,0.25],"layers":[{"wave":"sine","freq":1700,"to":900,"vib":[35,1.5],"a":0.002,"d":0.22,"shape":2},{"wave":"noise","bp":4000,"q":3,"a":0.002,"d":0.15,"gain":0.25}],"gain":0.542};
 /** Harp glissando up, for wishes and revelations */
-export const harp: Sound = {"vary":0.05,"verb":[0.6,0.3],"layers":[{"wave":"pluck","freq":392,"at":0,"a":0.001,"d":1.1,"shape":-3,"damp":0.999,"blend":0.47,"lp":4000,"gain":0.8},{"wave":"pluck","freq":440.0051229372742,"at":0.055,"a":0.001,"d":1.1,"shape":-3,"damp":0.999,"blend":0.47,"lp":4000,"gain":0.8},{"wave":"pluck","freq":493.8890515587903,"at":0.11,"a":0.001,"d":1.1,"shape":-3,"damp":0.999,"blend":0.47,"lp":4000,"gain":0.8},{"wave":"pluck","freq":587.3363741356592,"at":0.165,"a":0.001,"d":1.1,"shape":-3,"damp":0.999,"blend":0.47,"lp":4000,"gain":0.8},{"wave":"pluck","freq":659.2627895589121,"at":0.22,"a":0.001,"d":1.1,"shape":-3,"damp":0.999,"blend":0.47,"lp":4000,"gain":0.8},{"wave":"pluck","freq":784,"at":0.275,"a":0.001,"d":1.1,"shape":-3,"damp":0.999,"blend":0.47,"lp":4000,"gain":0.8},{"wave":"pluck","freq":880.0102458745484,"at":0.33,"a":0.001,"d":1.1,"shape":-3,"damp":0.999,"blend":0.47,"lp":4000,"gain":0.8},{"wave":"pluck","freq":987.7781031175806,"at":0.385,"a":0.001,"d":1.1,"shape":-3,"damp":0.999,"blend":0.47,"lp":4000,"gain":0.8}],"gain":1.29};
+export const harp: Sound = {"vary":0.05,"verb":[0.6,0.3],"layers":[{"wave":"pluck","freq":392,"at":0,"a":0.001,"d":1.1,"shape":-3,"damp":0.999,"blend":0.47,"lp":4000,"gain":0.8},{"wave":"pluck","freq":440.0051229,"at":0.055,"a":0.001,"d":1.1,"shape":-3,"damp":0.999,"blend":0.47,"lp":4000,"gain":0.8},{"wave":"pluck","freq":493.8890516,"at":0.11,"a":0.001,"d":1.1,"shape":-3,"damp":0.999,"blend":0.47,"lp":4000,"gain":0.8},{"wave":"pluck","freq":587.3363741,"at":0.165,"a":0.001,"d":1.1,"shape":-3,"damp":0.999,"blend":0.47,"lp":4000,"gain":0.8},{"wave":"pluck","freq":659.2627896,"at":0.22,"a":0.001,"d":1.1,"shape":-3,"damp":0.999,"blend":0.47,"lp":4000,"gain":0.8},{"wave":"pluck","freq":784,"at":0.275,"a":0.001,"d":1.1,"shape":-3,"damp":0.999,"blend":0.47,"lp":4000,"gain":0.8},{"wave":"pluck","freq":880.0102459,"at":0.33,"a":0.001,"d":1.1,"shape":-3,"damp":0.999,"blend":0.47,"lp":4000,"gain":0.8},{"wave":"pluck","freq":987.7781031,"at":0.385,"a":0.001,"d":1.1,"shape":-3,"damp":0.999,"blend":0.47,"lp":4000,"gain":0.8}],"gain":1.29};
 /** Two-tone alarm, loops cleanly if repeated */
 export const alarm: Sound = {"vary":0.1,"layers":[{"wave":"square","duty":0.5,"freq":880,"arp":[0,-5],"arpRate":0.16,"loop":true,"a":0.005,"h":0.6,"d":0.02,"shape":1,"lp":3500}],"gain":0.132};
 /** Plain beep */
@@ -370,12 +382,16 @@ export const lever: Sound = {"verb":[0.3,0.15],"layers":[{"wave":"noise","bp":70
 export const button: Sound = {"varyF":1.5,"varyG":1,"layers":[{"wave":"noise","bp":2000,"q":2,"a":0.001,"d":0.008,"shape":-5,"gain":0.4},{"wave":"modal","freq":240,"modes":[1,2.32,4.25],"a":0.001,"d":0.12,"shape":-4,"drive":1,"gain":1.2},{"wave":"pink","lp":1200,"lpTo":300,"a":0.001,"d":0.07,"shape":-5,"drive":1.5},{"wave":"noise","bp":2600,"q":3,"at":0.06,"a":0.001,"d":0.006,"shape":-6,"gain":0.4},{"wave":"modal","freq":900,"modes":[1,2.32],"at":0.06,"a":0.001,"d":0.03,"shape":-5,"gain":0.3}],"limit":1,"gain":0.688};
 /** Gear or crank turning */
 export const ratchet: Sound = {"varyF":1.5,"varyG":2,"layers":[{"wave":"noise","bp":3200,"q":3,"at":0,"a":0.001,"d":0.02,"shape":-5,"drive":1},{"wave":"noise","bp":900,"q":2,"at":0,"a":0.001,"d":0.015,"shape":-5,"gain":0.5},{"wave":"modal","freq":2600,"modes":[1,2.76,5.4],"at":0,"a":0.001,"d":0.03,"shape":-5,"gain":0.3},{"wave":"noise","bp":2400,"q":3,"at":0.045,"a":0.001,"d":0.02,"shape":-5,"drive":1},{"wave":"noise","bp":900,"q":2,"at":0.045,"a":0.001,"d":0.015,"shape":-5,"gain":0.5},{"wave":"modal","freq":2600,"modes":[1,2.76,5.4],"at":0.045,"a":0.001,"d":0.03,"shape":-5,"gain":0.3},{"wave":"noise","bp":3200,"q":3,"at":0.09,"a":0.001,"d":0.02,"shape":-5,"drive":1},{"wave":"noise","bp":900,"q":2,"at":0.09,"a":0.001,"d":0.015,"shape":-5,"gain":0.5},{"wave":"modal","freq":2600,"modes":[1,2.76,5.4],"at":0.09,"a":0.001,"d":0.03,"shape":-5,"gain":0.3},{"wave":"noise","bp":2400,"q":3,"at":0.135,"a":0.001,"d":0.02,"shape":-5,"drive":1},{"wave":"noise","bp":900,"q":2,"at":0.135,"a":0.001,"d":0.015,"shape":-5,"gain":0.5},{"wave":"modal","freq":2600,"modes":[1,2.76,5.4],"at":0.135,"a":0.001,"d":0.03,"shape":-5,"gain":0.3},{"wave":"noise","bp":3200,"q":3,"at":0.18,"a":0.001,"d":0.02,"shape":-5,"drive":1},{"wave":"noise","bp":900,"q":2,"at":0.18,"a":0.001,"d":0.015,"shape":-5,"gain":0.5},{"wave":"modal","freq":2600,"modes":[1,2.76,5.4],"at":0.18,"a":0.001,"d":0.03,"shape":-5,"gain":0.3},{"wave":"noise","bp":2400,"q":3,"at":0.225,"a":0.001,"d":0.02,"shape":-5,"drive":1},{"wave":"noise","bp":900,"q":2,"at":0.225,"a":0.001,"d":0.015,"shape":-5,"gain":0.5},{"wave":"modal","freq":2600,"modes":[1,2.76,5.4],"at":0.225,"a":0.001,"d":0.03,"shape":-5,"gain":0.3},{"wave":"noise","bp":3200,"q":3,"at":0.27,"a":0.001,"d":0.02,"shape":-5,"drive":1},{"wave":"noise","bp":900,"q":2,"at":0.27,"a":0.001,"d":0.015,"shape":-5,"gain":0.5},{"wave":"modal","freq":2600,"modes":[1,2.76,5.4],"at":0.27,"a":0.001,"d":0.03,"shape":-5,"gain":0.3}],"gain":0.882};
+/** Climb one rung: wood knock and a scuff */
+export const ladder: Sound = {"vary":1.2,"varyF":2,"varyG":1.5,"layers":[{"wave":"noise","bp":1600,"q":1.4,"a":0.001,"d":0.02,"shape":-5,"gain":0.6},{"wave":"modal","freq":180,"modes":[1,2.32,4.25,6.63],"a":0.001,"d":0.22,"shape":-4,"drive":1,"gain":1.1},{"wave":"pink","lp":900,"lpTo":300,"a":0.001,"d":0.14,"shape":-4,"drive":1.4,"gain":0.9},{"wave":"sine","freq":120,"to":60,"a":0.001,"d":0.12,"shape":-4,"gain":0.4}],"limit":1,"gain":0.67};
 /** Machine starts up and hums */
 export const machine: Sound = {"vary":0.6,"varyF":2,"varyG":1,"layers":[{"wave":"saw","freq":30,"to":110,"curve":0.6,"lp":600,"a":0.2,"h":0.6,"d":0.3,"shape":2},{"wave":"square","duty":0.2,"freq":60,"to":220,"curve":0.6,"bp":900,"q":3,"kt":0.5,"a":0.25,"h":0.55,"d":0.3,"shape":2,"gain":1},{"wave":"sine","freq":240,"to":880,"curve":0.6,"a":0.3,"h":0.5,"d":0.3,"gain":0.2},{"wave":"crunch","freq":400,"to":1500,"curve":0.6,"hp":1500,"lp":5000,"a":0.3,"h":0.5,"d":0.3,"gain":0.08}],"gain":0.339};
 /** Engine idling, seamless loop (play with rate for revs) */
 export const engineIdle: Sound = {"loop":true,"vary":0,"varyF":1.5,"varyG":0.8,"layers":[{"wave":"square","freq":31,"duty":0.3,"lp":240,"drive":1.5,"vib":[2,0.25],"a":0.02,"h":3.48,"d":0},{"wave":"saw","freq":62,"lp":420,"vib":[2,0.25],"a":0.02,"h":3.48,"d":0,"gain":0.45},{"wave":"crunch","freq":124,"lp":1400,"hp":300,"a":0.02,"h":3.48,"d":0,"gain":0.12},{"wave":"brown","lp":160,"a":0.02,"h":3.48,"d":0,"gain":0.5}],"gain":0.347};
 /** Force field or reactor hum, seamless loop */
 export const forceField: Sound = {"loop":true,"vary":0,"varyF":1.5,"varyG":0.8,"layers":[{"wave":"sine","freq":60,"drive":0.6,"a":0.02,"h":3.48,"d":0},{"wave":"saw","freq":120,"lp":900,"vib":[1,0.04],"a":0.02,"h":3.48,"d":0,"gain":0.3},{"wave":"triangle","freq":180,"vib":[3,0.03],"a":0.02,"h":3.48,"d":0,"gain":0.25},{"wave":"noise","bp":3200,"q":3,"a":0.02,"h":3.48,"d":0,"gain":0.05}],"gain":0.234};
+/** Campfire, seamless loop */
+export const fireLoop: Sound = {"loop":true,"vary":0,"varyF":1.2,"varyG":0.6,"layers":[{"wave":"brown","lp":400,"a":0.02,"h":3.48,"d":0,"gain":0.55},{"wave":"pink","bp":900,"q":0.7,"a":0.02,"h":3.48,"d":0,"gain":0.22},{"wave":"noise","bp":1800,"q":1.4,"at":0.4,"a":0.001,"d":0.016,"shape":-5,"gain":0.35},{"wave":"noise","bp":2300,"q":1.4,"at":0.62,"a":0.001,"d":0.02,"shape":-5,"gain":0.47},{"wave":"noise","bp":2800,"q":1.4,"at":0.88,"a":0.001,"d":0.024,"shape":-5,"gain":0.59},{"wave":"noise","bp":3300,"q":1.4,"at":1.15,"a":0.001,"d":0.016,"shape":-5,"gain":0.35},{"wave":"noise","bp":1800,"q":1.4,"at":1.33,"a":0.001,"d":0.02,"shape":-5,"gain":0.47},{"wave":"noise","bp":2300,"q":1.4,"at":1.6,"a":0.001,"d":0.024,"shape":-5,"gain":0.59},{"wave":"noise","bp":2800,"q":1.4,"at":1.78,"a":0.001,"d":0.016,"shape":-5,"gain":0.35},{"wave":"noise","bp":3300,"q":1.4,"at":2.05,"a":0.001,"d":0.02,"shape":-5,"gain":0.47},{"wave":"noise","bp":1800,"q":1.4,"at":2.28,"a":0.001,"d":0.024,"shape":-5,"gain":0.59},{"wave":"noise","bp":2300,"q":1.4,"at":2.55,"a":0.001,"d":0.016,"shape":-5,"gain":0.35},{"wave":"noise","bp":2800,"q":1.4,"at":2.72,"a":0.001,"d":0.02,"shape":-5,"gain":0.47}],"gain":1.67};
 /** Medium whoosh for dashes and swings */
 export const whoosh: Sound = {"varyF":3,"varyG":1.5,"layers":[{"wave":"pink","bp":450,"bpTo":1800,"q":1.6,"a":0.13,"d":0.02,"shape":1},{"wave":"pink","bp":1800,"bpTo":500,"q":1.6,"at":0.13,"a":0.01,"d":0.3,"shape":-4},{"wave":"noise","bp":3000,"bpTo":6000,"a":0.12,"d":0.12,"gain":0.2},{"wave":"brown","lp":300,"a":0.12,"d":0.15,"gain":0.3}],"limit":1,"gain":1.84};
 /** Sword or stick swing */
@@ -406,6 +422,8 @@ export const potBreak: Sound = {"varyF":2,"varyG":1.5,"verb":[0.25,0.12],"layers
 export const metalClang: Sound = {"vary":0.8,"varyF":1.5,"varyG":1,"verb":[0.35,0.18],"layers":[{"wave":"noise","bp":3000,"q":1,"a":0.001,"d":0.015,"shape":-5,"gain":0.6},{"wave":"modal","freq":620,"modes":[1,2.756,5.404,8.933],"a":0.001,"d":0.7,"shape":-3},{"wave":"metal","freq":500,"bp":2000,"q":1.5,"a":0.001,"d":0.3,"shape":-4,"gain":0.4},{"wave":"modal","freq":640,"modes":[1,2.756,5.404],"at":0.15,"a":0.001,"d":0.4,"shape":-4,"gain":0.35}],"limit":1,"gain":0.487};
 /** Rocks and rubble crumble down */
 export const rockCrumble: Sound = {"varyF":2,"varyG":1.5,"verb":[0.4,0.18],"layers":[{"wave":"brown","lp":700,"lpTo":200,"a":0.01,"h":0.2,"d":0.6,"shape":-3,"drive":1},{"wave":"modal","freq":300,"modes":[1,2.6,4.9],"at":0,"a":0.002,"d":0.06,"shape":-6,"gain":0.8},{"wave":"modal","freq":473,"modes":[1,2.6,4.9],"at":0.072,"a":0.002,"d":0.06,"shape":-6,"gain":0.75},{"wave":"modal","freq":646,"modes":[1,2.6,4.9],"at":0.144,"a":0.002,"d":0.06,"shape":-6,"gain":0.7000000000000001},{"wave":"modal","freq":319,"modes":[1,2.6,4.9],"at":0.18,"a":0.002,"d":0.06,"shape":-6,"gain":0.65},{"wave":"modal","freq":492,"modes":[1,2.6,4.9],"at":0.252,"a":0.002,"d":0.06,"shape":-6,"gain":0.6000000000000001},{"wave":"modal","freq":665,"modes":[1,2.6,4.9],"at":0.324,"a":0.002,"d":0.06,"shape":-6,"gain":0.55},{"wave":"modal","freq":338,"modes":[1,2.6,4.9],"at":0.36,"a":0.002,"d":0.06,"shape":-6,"gain":0.5},{"wave":"modal","freq":511,"modes":[1,2.6,4.9],"at":0.432,"a":0.002,"d":0.06,"shape":-6,"gain":0.45},{"wave":"modal","freq":684,"modes":[1,2.6,4.9],"at":0.504,"a":0.002,"d":0.06,"shape":-6,"gain":0.4},{"wave":"modal","freq":357,"modes":[1,2.6,4.9],"at":0.54,"a":0.002,"d":0.06,"shape":-6,"gain":0.35000000000000003}],"gain":0.585};
+/** One swim stroke: reach, pull and a splash */
+export const swim: Sound = {"vary":0.5,"varyF":2,"layers":[{"wave":"pink","bp":550,"bpTo":1400,"q":1,"a":0.05,"d":0.1,"shape":-3,"gain":0.4},{"wave":"noise","lp":800,"at":0.11,"a":0.01,"d":0.18,"shape":-4,"gain":0.7},{"wave":"sine","freq":130,"to":65,"at":0.11,"a":0.008,"d":0.12,"shape":-4,"gain":0.3},{"wave":"noise","bp":2400,"q":1,"at":0.15,"a":0.006,"d":0.12,"shape":-4,"gain":0.32}],"limit":1,"gain":3.03};
 /** Torch or fire ignites: whoomph */
 export const ignite: Sound = {"vary":0.5,"varyF":2,"layers":[{"wave":"pink","bp":400,"bpTo":1500,"q":1,"a":0.04,"d":0.4,"shape":-3,"drive":1},{"wave":"brown","lp":400,"a":0.03,"h":0.15,"d":0.5,"shape":-3,"gain":0.8},{"wave":"sine","freq":90,"to":50,"a":0.02,"d":0.2,"shape":-4,"gain":0.5},{"wave":"noise","bp":2500,"q":3,"at":0.08,"a":0.001,"d":0.008,"shape":-5,"gain":0.45},{"wave":"noise","bp":3400,"q":3,"at":0.15,"a":0.001,"d":0.008,"shape":-5,"gain":0.42000000000000004},{"wave":"noise","bp":4300,"q":3,"at":0.21,"a":0.001,"d":0.008,"shape":-5,"gain":0.39},{"wave":"noise","bp":2500,"q":3,"at":0.3,"a":0.001,"d":0.008,"shape":-5,"gain":0.36},{"wave":"noise","bp":3400,"q":3,"at":0.36,"a":0.001,"d":0.008,"shape":-5,"gain":0.33},{"wave":"noise","bp":4300,"q":3,"at":0.45,"a":0.001,"d":0.008,"shape":-5,"gain":0.30000000000000004},{"wave":"noise","bp":2500,"q":3,"at":0.52,"a":0.001,"d":0.008,"shape":-5,"gain":0.27},{"wave":"noise","bp":3400,"q":3,"at":0.6,"a":0.001,"d":0.008,"shape":-5,"gain":0.24000000000000002}],"limit":1,"gain":0.833};
 /** Wings flapping past */
@@ -432,12 +450,20 @@ export const zombieGroan: Sound = {"vary":1.2,"varyF":2,"verb":[0.35,0.15],"laye
 export const roar: Sound = {"vary":0.8,"varyF":2,"verb":[0.6,0.25],"layers":[{"wave":"saw","freq":90,"to":70,"vib":[9,1.5],"formant":[730,1090,2440],"kt":1,"a":0.08,"h":0.6,"d":0.5,"shape":-3,"drive":3},{"wave":"saw","freq":45,"to":36,"vib":[7,1],"lp":400,"a":0.08,"h":0.6,"d":0.5,"shape":-3,"drive":2},{"wave":"noise","bp":1200,"q":0.8,"a":0.05,"h":0.6,"d":0.4,"shape":-3,"drive":1.5,"gain":0.35}],"gain":0.185};
 /** Dog barks twice */
 export const dogBark: Sound = {"vary":1.5,"varyF":2,"verb":[0.25,0.1],"layers":[{"wave":"saw","freq":520,"to":320,"curve":2,"formant":[730,1090,2440],"kt":1,"at":0,"a":0.004,"d":0.12,"shape":-4,"drive":2},{"wave":"noise","bp":1500,"q":1,"at":0,"a":0.002,"d":0.06,"shape":-4,"gain":0.3},{"wave":"saw","freq":520,"to":320,"curve":2,"formant":[730,1090,2440],"kt":1,"at":0.22,"a":0.004,"d":0.12,"shape":-4,"drive":2},{"wave":"noise","bp":1500,"q":1,"at":0.22,"a":0.002,"d":0.06,"shape":-4,"gain":0.3}],"gain":0.822};
+/** Owl hoots twice */
+export const owlHoot: Sound = {"vary":0.4,"verb":[0.4,0.18],"layers":[{"wave":"sine","freq":430,"to":380,"vib":[5,0.25],"formant":[500,1200,2500],"a":0.04,"h":0.1,"d":0.16,"shape":-3},{"wave":"sine","freq":460,"to":340,"vib":[4.5,0.3],"formant":[480,1100,2400],"at":0.4,"a":0.05,"h":0.2,"d":0.28,"shape":-3}],"gain":0.466};
+/** Snake hiss */
+export const snakeHiss: Sound = {"varyF":2,"layers":[{"wave":"noise","hp":2800,"a":0.06,"h":0.35,"d":0.22,"shape":-3},{"wave":"noise","bp":6500,"q":2.5,"a":0.08,"h":0.3,"d":0.18,"shape":-3,"gain":0.4}],"gain":0.187};
+/** Wolf howl: it rises, holds and falls */
+export const wolfHowl: Sound = {"vary":0.45,"verb":[0.5,0.22],"layers":[{"wave":"saw","freq":260,"to":420,"sweep":0.4,"formant":[500,1400,2500],"lp":2400,"a":0.1,"h":0.45,"d":0.65,"shape":-3,"gain":0.7},{"wave":"sine","freq":260,"to":420,"sweep":0.4,"a":0.1,"h":0.45,"d":0.55,"shape":-3,"gain":0.35},{"wave":"noise","bp":1100,"q":1.5,"a":0.15,"h":0.35,"d":0.35,"gain":0.1}],"gain":0.594};
 /** Cat meows */
 export const catMeow: Sound = {"vary":1.5,"layers":[{"wave":"saw","freq":600,"to":900,"sweep":0.2,"curve":0.8,"vib":[5,0.3],"formant":[270,2290,3010],"kt":1,"a":0.04,"h":0.1,"d":0.3,"shape":-3},{"wave":"saw","freq":900,"to":550,"at":0.25,"sweep":0.3,"formant":[300,870,2240],"kt":1,"a":0.04,"d":0.3,"shape":-3,"gain":0.7}],"gain":0.867};
 /** Steady rain, seamless loop */
 export const rainLoop: Sound = {"loop":true,"vary":0.6,"varyF":2,"layers":[{"wave":"pink","hp":500,"lp":7000,"a":0.02,"h":3.48,"d":0,"gain":0.7},{"wave":"noise","bp":4200,"q":0.7,"a":0.02,"h":3.48,"d":0,"gain":0.22},{"wave":"brown","lp":350,"a":0.02,"h":3.48,"d":0,"gain":0.35},{"wave":"noise","bp":2600,"q":1.5,"at":0.07,"a":0.001,"d":0.012,"shape":-5,"gain":0.55},{"wave":"noise","bp":3200,"q":1.5,"at":0.31,"a":0.001,"d":0.012,"shape":-5,"gain":0.7000000000000001},{"wave":"noise","bp":3800,"q":1.5,"at":0.46,"a":0.001,"d":0.012,"shape":-5,"gain":0.8500000000000001},{"wave":"noise","bp":4400,"q":1.5,"at":0.62,"a":0.001,"d":0.012,"shape":-5,"gain":0.55},{"wave":"noise","bp":2600,"q":1.5,"at":0.9,"a":0.001,"d":0.012,"shape":-5,"gain":0.7000000000000001},{"wave":"noise","bp":3200,"q":1.5,"at":1.13,"a":0.001,"d":0.012,"shape":-5,"gain":0.8500000000000001},{"wave":"noise","bp":3800,"q":1.5,"at":1.27,"a":0.001,"d":0.012,"shape":-5,"gain":0.55},{"wave":"noise","bp":4400,"q":1.5,"at":1.55,"a":0.001,"d":0.012,"shape":-5,"gain":0.7000000000000001},{"wave":"noise","bp":2600,"q":1.5,"at":1.71,"a":0.001,"d":0.012,"shape":-5,"gain":0.8500000000000001},{"wave":"noise","bp":3200,"q":1.5,"at":1.98,"a":0.001,"d":0.012,"shape":-5,"gain":0.55},{"wave":"noise","bp":3800,"q":1.5,"at":2.2,"a":0.001,"d":0.012,"shape":-5,"gain":0.7000000000000001},{"wave":"noise","bp":4400,"q":1.5,"at":2.36,"a":0.001,"d":0.012,"shape":-5,"gain":0.8500000000000001},{"wave":"noise","bp":2600,"q":1.5,"at":2.61,"a":0.001,"d":0.012,"shape":-5,"gain":0.55},{"wave":"noise","bp":3200,"q":1.5,"at":2.83,"a":0.001,"d":0.012,"shape":-5,"gain":0.7000000000000001},{"wave":"noise","bp":3800,"q":1.5,"at":3.05,"a":0.001,"d":0.012,"shape":-5,"gain":0.8500000000000001}],"gain":0.53};
 /** Wind blowing with slow gusts, seamless loop */
 export const windLoop: Sound = {"loop":true,"vary":0.5,"varyF":2,"layers":[{"wave":"pink","bp":520,"q":1.2,"a":0.02,"h":3.48,"d":0,"gain":0.8},{"wave":"brown","lp":220,"a":0.02,"h":3.48,"d":0,"gain":0.45},{"wave":"pink","bp":600,"bpTo":1400,"q":2.5,"at":0.15,"a":0.9,"d":1,"shape":1.5,"gain":0.7},{"wave":"pink","bp":1300,"bpTo":650,"q":2.5,"at":1.6,"a":0.7,"d":1.1,"shape":1.5,"gain":0.6},{"wave":"noise","bp":2300,"bpTo":2900,"q":7,"at":0.5,"a":1,"d":1.2,"shape":2,"gain":0.1}],"gain":0.913};
+/** Night crickets, seamless loop */
+export const cricketLoop: Sound = {"loop":true,"vary":0,"varyF":1,"layers":[{"wave":"pink","hp":1800,"lp":7500,"a":0.02,"h":3.48,"d":0,"gain":0.12},{"wave":"sine","freq":3680,"vib":[36,0.12],"at":0.42,"a":0.004,"d":0.04,"shape":-4,"gain":0.5},{"wave":"sine","freq":4100,"vib":[36,0.12],"at":0.55,"a":0.004,"d":0.04,"shape":-4,"gain":0.5},{"wave":"sine","freq":3680,"vib":[36,0.12],"at":0.86,"a":0.004,"d":0.04,"shape":-4,"gain":0.5},{"wave":"sine","freq":4100,"vib":[36,0.12],"at":1.02,"a":0.004,"d":0.04,"shape":-4,"gain":0.5},{"wave":"sine","freq":3680,"vib":[36,0.12],"at":1.38,"a":0.004,"d":0.04,"shape":-4,"gain":0.5},{"wave":"sine","freq":4100,"vib":[36,0.12],"at":1.52,"a":0.004,"d":0.04,"shape":-4,"gain":0.5},{"wave":"sine","freq":3680,"vib":[36,0.12],"at":1.9,"a":0.004,"d":0.04,"shape":-4,"gain":0.5},{"wave":"sine","freq":4100,"vib":[36,0.12],"at":2.05,"a":0.004,"d":0.04,"shape":-4,"gain":0.5},{"wave":"sine","freq":3680,"vib":[36,0.12],"at":2.42,"a":0.004,"d":0.04,"shape":-4,"gain":0.5},{"wave":"sine","freq":4100,"vib":[36,0.12],"at":2.58,"a":0.004,"d":0.04,"shape":-4,"gain":0.5}],"gain":1.3};
 /** Distant thunder rolling in */
 export const thunderFar: Sound = {"vary":0.5,"varyF":3,"varyG":1.5,"verb":[0.7,0.4],"layers":[{"wave":"brown","lp":320,"lpTo":90,"a":0.25,"h":0.25,"d":1.5,"shape":-3,"gain":1.6,"drive":0.8},{"wave":"brown","lp":900,"lpTo":300,"at":0.1,"a":0.01,"d":0.35,"shape":-4,"gain":0.7},{"wave":"brown","lp":900,"lpTo":300,"at":0.22,"a":0.01,"d":0.35,"shape":-4,"gain":0.5499999999999999},{"wave":"brown","lp":900,"lpTo":300,"at":0.4,"a":0.01,"d":0.35,"shape":-4,"gain":0.39999999999999997}],"gain":0.332};
 /** A raindrop on a leaf */
@@ -488,6 +514,20 @@ export const carCrash: Sound = {"varyF":2,"varyG":1.5,"verb":[0.35,0.15],"layers
 export const carHorn: Sound = {"vary":0.15,"layers":[{"wave":"square","freq":415,"a":0.01,"h":0.3,"d":0.08,"shape":-3,"bp":1200,"q":1.2,"drive":1.5},{"wave":"square","freq":523,"a":0.01,"h":0.3,"d":0.08,"shape":-3,"bp":1500,"q":1.2,"drive":1.5,"gain":0.8}],"gain":0.225};
 /** Nitro / turbo boost: whoosh with a rising jet whine */
 export const boost: Sound = {"vary":0.4,"varyF":2,"layers":[{"wave":"noise","bp":800,"bpTo":3500,"q":1,"a":0.03,"h":0.3,"d":0.4,"shape":-3},{"wave":"saw","freq":300,"to":1200,"curve":0.8,"bp":2000,"q":3,"kt":1,"a":0.05,"h":0.3,"d":0.3,"shape":-3,"gain":0.25},{"wave":"brown","lp":300,"a":0.01,"d":0.4,"shape":-3,"drive":1,"gain":0.6},{"wave":"sine","freq":90,"to":45,"a":0.001,"d":0.2,"shape":-5,"gain":0.6}],"gain":0.763};
+/** Gear change: a clunk, then the revs dip and climb */
+export const gearShift: Sound = {"vary":0.3,"layers":[{"wave":"saw","freq":95,"to":48,"sweep":0.1,"lp":700,"drive":1.2,"a":0.008,"d":0.1,"shape":-4,"gain":0.5},{"wave":"noise","bp":480,"q":2,"at":0.07,"a":0.001,"d":0.04,"shape":-5,"drive":1},{"wave":"modal","freq":170,"modes":[1,2.2,3.9],"at":0.07,"a":0.001,"d":0.1,"shape":-5,"gain":0.55},{"wave":"saw","freq":46,"to":120,"sweep":0.32,"at":0.13,"lp":900,"kt":0.5,"drive":1.3,"a":0.02,"h":0.12,"d":0.22,"shape":-3}],"gain":0.424};
+/** Low air horn, two blasts */
+export const hornTruck: Sound = {"vary":0.08,"layers":[{"wave":"saw","freq":155,"bp":650,"q":1.6,"drive":1.6,"a":0.02,"h":0.32,"d":0.08,"shape":-3},{"wave":"square","freq":233,"bp":900,"q":1.2,"drive":1,"a":0.02,"h":0.32,"d":0.08,"shape":-3,"gain":0.4},{"wave":"saw","freq":155,"bp":650,"q":1.6,"drive":1.6,"at":0.52,"a":0.02,"h":0.48,"d":0.1,"shape":-3},{"wave":"square","freq":233,"bp":900,"q":1.2,"drive":1,"at":0.52,"a":0.02,"h":0.48,"d":0.1,"shape":-3,"gain":0.4}],"gain":0.417};
+/** Car door slams */
+export const carDoor: Sound = {"varyF":2,"varyG":1,"layers":[{"wave":"noise","hp":2200,"a":0.001,"d":0.01,"shape":-6,"gain":0.45},{"wave":"modal","freq":95,"modes":[1,2.1,3.5,5.4],"a":0.001,"d":0.2,"shape":-4,"drive":1},{"wave":"pink","lp":480,"a":0.001,"d":0.12,"shape":-5,"drive":1.4,"gain":0.75},{"wave":"noise","bp":1600,"q":1.5,"at":0.035,"a":0.001,"d":0.04,"shape":-5,"gain":0.28}],"limit":1,"gain":0.776};
+/** Reversing alarm: two beeps */
+export const backupBeep: Sound = {"vary":0.04,"layers":[{"wave":"square","freq":1240,"a":0.006,"h":0.16,"d":0.04,"shape":1,"lp":3800},{"wave":"square","freq":1240,"at":0.36,"a":0.006,"h":0.16,"d":0.04,"shape":1,"lp":3800}],"gain":0.213};
+/** A car drives past: the pitch rises, then falls */
+export const carPass: Sound = {"vary":0.25,"varyF":2,"layers":[{"wave":"saw","freq":70,"to":150,"sweep":0.32,"lp":850,"kt":0.5,"drive":1.1,"a":0.04,"d":0.28,"shape":-3},{"wave":"saw","freq":155,"to":62,"sweep":0.45,"at":0.28,"lp":700,"kt":0.5,"drive":1,"a":0.02,"d":0.42,"shape":-3,"gain":0.85},{"wave":"noise","bp":700,"bpTo":1900,"q":1,"a":0.06,"h":0.2,"d":0.3,"shape":-3,"gain":0.4},{"wave":"brown","lp":240,"a":0.04,"h":0.25,"d":0.35,"gain":0.32}],"gain":0.432};
+/** Engine sputters and dies */
+export const engineStop: Sound = {"vary":0.3,"layers":[{"wave":"saw","freq":58,"to":26,"curve":2,"lp":550,"vib":[8,1.2],"drive":1.4,"a":0.01,"h":0.28,"d":0.22,"shape":-3},{"wave":"brown","lp":280,"a":0.01,"h":0.25,"d":0.18,"gain":0.35},{"wave":"saw","freq":42,"to":22,"lp":400,"at":0.16,"a":0.004,"d":0.055,"shape":-4,"drive":1.6,"gain":0.45},{"wave":"saw","freq":42,"to":22,"lp":400,"at":0.28,"a":0.004,"d":0.055,"shape":-4,"drive":1.6,"gain":0.35},{"wave":"saw","freq":42,"to":22,"lp":400,"at":0.4,"a":0.004,"d":0.055,"shape":-4,"drive":1.6,"gain":0.25}],"gain":0.431};
+/** Short locked-brake skid: grit, then a chirp */
+export const tireSkid: Sound = {"vary":0.45,"varyF":2,"layers":[{"wave":"brown","lp":650,"a":0.012,"d":0.22,"shape":-4,"drive":1,"gain":0.65},{"wave":"noise","bp":850,"q":1.6,"a":0.015,"h":0.07,"d":0.1,"shape":-3,"gain":0.75},{"wave":"noise","bp":2600,"q":7,"at":0.05,"a":0.02,"h":0.06,"d":0.08,"shape":-3,"gain":0.4}],"limit":1,"gain":2.5};
 /** Start-light beep (ready, set): play three times then countdown-go */
 export const raceLight: Sound = {"vary":0.02,"layers":[{"wave":"square","duty":0.5,"freq":880,"a":0.002,"h":0.18,"d":0.05,"shape":1,"lp":3500},{"wave":"sine","freq":1760,"a":0.002,"h":0.18,"d":0.05,"shape":1,"gain":0.3}],"gain":0.226};
 /** Jump scare: screeching sting with a sub hit */
@@ -520,6 +560,12 @@ export const wateringCan: Sound = {"vary":0.4,"varyF":2,"layers":[{"wave":"noise
 export const harvest: Sound = {"vary":0.6,"varyF":2,"layers":[{"wave":"noise","bp":3000,"q":1,"a":0.02,"d":0.1,"shape":-4,"gain":0.4},{"wave":"sine","freq":220,"to":660,"curve":2,"at":0.08,"a":0.002,"d":0.08,"shape":-4,"gain":0.7},{"wave":"triangle","freq":1047,"arp":[0,7],"arpRate":0.05,"at":0.14,"a":0.002,"d":0.15,"shape":-3,"gain":0.4}],"limit":1,"gain":1.47};
 /** Cast a line: rod whip, reel whirr and a plop */
 export const fishingCast: Sound = {"vary":0.5,"layers":[{"wave":"noise","bp":1500,"bpTo":5000,"q":2,"a":0.08,"d":0.05,"shape":1,"gain":0.7},{"wave":"noise","bp":4200,"q":4,"at":0.1,"a":0.001,"d":0.01,"shape":-5,"gain":0.25},{"wave":"noise","bp":4200,"q":4,"at":0.13,"a":0.001,"d":0.01,"shape":-5,"gain":0.25},{"wave":"noise","bp":4200,"q":4,"at":0.16,"a":0.001,"d":0.01,"shape":-5,"gain":0.25},{"wave":"noise","bp":4200,"q":4,"at":0.19,"a":0.001,"d":0.01,"shape":-5,"gain":0.25},{"wave":"noise","bp":4200,"q":4,"at":0.22,"a":0.001,"d":0.01,"shape":-5,"gain":0.25},{"wave":"noise","bp":4200,"q":4,"at":0.25,"a":0.001,"d":0.01,"shape":-5,"gain":0.25},{"wave":"noise","bp":4200,"q":4,"at":0.28,"a":0.001,"d":0.01,"shape":-5,"gain":0.25},{"wave":"noise","bp":4200,"q":4,"at":0.31,"a":0.001,"d":0.01,"shape":-5,"gain":0.25},{"wave":"noise","bp":4200,"q":4,"at":0.33999999999999997,"a":0.001,"d":0.01,"shape":-5,"gain":0.25},{"wave":"noise","bp":4200,"q":4,"at":0.37,"a":0.001,"d":0.01,"shape":-5,"gain":0.25},{"wave":"sine","freq":500,"to":1300,"curve":3,"at":0.5,"a":0.002,"d":0.06,"shape":3,"gain":0.6},{"wave":"noise","lp":2000,"at":0.5,"a":0.002,"d":0.12,"shape":-4,"gain":0.3}],"limit":1,"gain":1.93};
+/** Hammer strikes a nail */
+export const hammerHit: Sound = {"varyF":2,"varyG":1.5,"layers":[{"wave":"noise","bp":2200,"q":1.2,"a":0.001,"d":0.012,"shape":-5,"gain":0.35},{"wave":"metal","freq":900,"bp":2400,"q":1.2,"a":0.001,"d":0.22,"shape":-3,"gain":0.4},{"wave":"modal","freq":170,"modes":[1,2.32,4.25,6.63],"a":0.001,"d":0.28,"shape":-3,"drive":1.2,"gain":1},{"wave":"pink","lp":1200,"lpTo":350,"a":0.001,"h":0.03,"d":0.18,"shape":-3,"drive":1.5,"gain":0.85},{"wave":"noise","bp":320,"q":2,"a":0.001,"d":0.14,"shape":-4,"drive":1,"gain":0.7}],"limit":1,"gain":0.548};
+/** Hand saw, two strokes through wood */
+export const sawCut: Sound = {"varyF":2,"layers":[{"wave":"noise","bp":1700,"q":1.8,"a":0.02,"h":0.12,"d":0.04,"shape":-3,"gain":0.8},{"wave":"crunch","freq":80,"bp":2100,"q":0.8,"a":0.02,"h":0.12,"d":0.04,"gain":0.3},{"wave":"modal","freq":190,"modes":[1,2.32,4.25],"a":0.01,"d":0.12,"shape":-4,"gain":0.25},{"wave":"noise","bp":1400,"q":1.6,"at":0.28,"a":0.02,"h":0.14,"d":0.05,"shape":-3,"gain":0.7},{"wave":"crunch","freq":70,"bp":1800,"q":0.8,"at":0.28,"a":0.02,"h":0.14,"d":0.05,"gain":0.28}],"gain":1.31};
+/** Power drill, a short burst */
+export const drill: Sound = {"vary":0.25,"varyF":1.5,"layers":[{"wave":"saw","freq":85,"to":150,"sweep":0.08,"lp":1600,"drive":1.4,"a":0.03,"h":0.32,"d":0.12,"shape":-3},{"wave":"noise","bp":2400,"q":1.5,"a":0.04,"h":0.3,"d":0.1,"gain":0.32},{"wave":"square","freq":62,"lp":380,"a":0.02,"h":0.32,"d":0.1,"gain":0.28}],"gain":0.21};
 /** Bobber dips: something is biting! */
 export const fishBite: Sound = {"vary":0.3,"layers":[{"wave":"sine","freq":700,"to":300,"curve":2,"a":0.002,"d":0.08,"shape":-4},{"wave":"noise","lp":1500,"a":0.002,"d":0.08,"shape":-4,"gain":0.4},{"wave":"square","duty":0.25,"freq":1319,"arp":[0,5],"arpRate":0.09,"at":0.08,"a":0.002,"h":0.12,"d":0.06,"shape":2,"lp":4000,"gain":0.35}],"gain":0.648};
 /** Terminal data chirps: a burst of random blips */
@@ -550,6 +596,18 @@ export const lineClear: Sound = {"vary":0.1,"verb":[0.3,0.15],"layers":[{"wave":
 export const pieceLock: Sound = {"vary":0.4,"varyF":1.5,"varyG":1,"layers":[{"wave":"noise","bp":2500,"q":2,"a":0.001,"d":0.006,"shape":-6,"gain":0.6},{"wave":"square","freq":180,"to":110,"lp":900,"a":0.001,"d":0.06,"shape":-5,"drive":1},{"wave":"sine","freq":120,"to":70,"a":0.001,"d":0.08,"shape":-5,"gain":0.6},{"wave":"brown","lp":300,"a":0.002,"d":0.12,"shape":-5,"gain":0.3}],"limit":1,"gain":0.897};
 /** Two items merge into a bigger one: whoomp and sparkle */
 export const merge: Sound = {"vary":0.4,"verb":[0.3,0.15],"layers":[{"wave":"sine","freq":180,"to":520,"curve":2,"a":0.003,"d":0.12,"shape":-4,"drive":0.5},{"wave":"pink","bp":600,"bpTo":2400,"q":1.5,"a":0.02,"d":0.1,"shape":-3,"gain":0.3},{"wave":"sine","freq":1568,"fm":[3.5,1.3,0.1],"arp":[0,7],"arpRate":0.05,"at":0.1,"a":0.002,"d":0.3,"shape":-4,"gain":0.4}],"gain":0.665};
+/** Referee whistle: two sharp trills */
+export const whistle: Sound = {"vary":0.15,"layers":[{"wave":"sine","freq":2750,"vib":[26,0.35],"a":0.012,"h":0.16,"d":0.05,"shape":-3},{"wave":"noise","hp":4500,"a":0.012,"h":0.16,"d":0.04,"gain":0.12},{"wave":"sine","freq":3050,"vib":[30,0.3],"at":0.3,"a":0.012,"h":0.28,"d":0.06,"shape":-3,"gain":0.95},{"wave":"noise","hp":4500,"at":0.3,"a":0.012,"h":0.28,"d":0.05,"gain":0.12}],"gain":0.192};
+/** Ball bounces and settles */
+export const bounce: Sound = {"vary":0.7,"varyG":1.2,"layers":[{"wave":"sine","freq":190,"to":80,"curve":2,"at":0,"a":0.001,"d":0.055,"shape":-5,"gain":1},{"wave":"noise","bp":1400,"q":1.2,"at":0,"a":0.001,"d":0.018,"shape":-6,"gain":0.4},{"wave":"sine","freq":172,"to":80,"curve":2,"at":0.16,"a":0.001,"d":0.055,"shape":-5,"gain":0.84},{"wave":"noise","bp":1400,"q":1.2,"at":0.16,"a":0.001,"d":0.018,"shape":-6,"gain":0.34},{"wave":"sine","freq":154,"to":80,"curve":2,"at":0.28,"a":0.001,"d":0.055,"shape":-5,"gain":0.6799999999999999},{"wave":"noise","bp":1400,"q":1.2,"at":0.28,"a":0.001,"d":0.018,"shape":-6,"gain":0.28},{"wave":"sine","freq":136,"to":80,"curve":2,"at":0.37,"a":0.001,"d":0.055,"shape":-5,"gain":0.52},{"wave":"noise","bp":1400,"q":1.2,"at":0.37,"a":0.001,"d":0.018,"shape":-6,"gain":0.22000000000000003},{"wave":"sine","freq":118,"to":80,"curve":2,"at":0.44,"a":0.001,"d":0.055,"shape":-5,"gain":0.36},{"wave":"noise","bp":1400,"q":1.2,"at":0.44,"a":0.001,"d":0.018,"shape":-6,"gain":0.16000000000000003}],"limit":1,"gain":1.36};
+/** Boot strikes a ball */
+export const ballKick: Sound = {"varyF":2,"varyG":1.5,"layers":[{"wave":"noise","hp":1600,"a":0.001,"d":0.02,"shape":-5,"drive":1},{"wave":"sine","freq":140,"to":48,"curve":2,"a":0.001,"d":0.2,"shape":-4,"drive":1.2},{"wave":"pink","lp":1100,"lpTo":250,"a":0.001,"d":0.16,"shape":-4,"drive":1.6,"gain":0.9},{"wave":"brown","lp":280,"a":0.002,"d":0.22,"shape":-4,"gain":0.45}],"gain":0.328};
+/** Ball drops through a net */
+export const netSwish: Sound = {"varyF":2,"layers":[{"wave":"noise","bp":2800,"bpTo":900,"q":0.7,"a":0.015,"d":0.32,"shape":-3},{"wave":"pink","hp":3500,"a":0.03,"d":0.22,"shape":-3,"gain":0.35},{"wave":"sine","freq":200,"to":80,"at":0.04,"a":0.001,"d":0.08,"shape":-4,"gain":0.25}],"limit":1,"gain":1.17};
+/** A short cheer, one burst */
+export const crowdCheer: Sound = {"varyF":1,"varyG":0.8,"layers":[{"wave":"noise","formant":[730,1090,2440],"a":0.08,"h":0.55,"d":0.4,"shape":-3,"gain":0.85},{"wave":"pink","bp":450,"q":0.8,"a":0.1,"h":0.5,"d":0.35,"shape":-3,"gain":0.45},{"wave":"noise","hp":2200,"a":0.06,"h":0.4,"d":0.3,"shape":-3,"gain":0.22}],"gain":0.705};
+/** Racquet or paddle strikes a ball */
+export const racquet: Sound = {"vary":0.6,"varyF":2,"varyG":1,"layers":[{"wave":"noise","bp":2400,"q":1.4,"a":0.001,"d":0.012,"shape":-5,"gain":0.4},{"wave":"modal","freq":280,"modes":[1,2.32,4.25,6.63],"a":0.001,"d":0.22,"shape":-3,"drive":1,"gain":1},{"wave":"pink","lp":1800,"lpTo":500,"a":0.001,"h":0.02,"d":0.14,"shape":-3,"drive":1.4,"gain":0.8},{"wave":"sine","freq":160,"to":70,"a":0.001,"d":0.16,"shape":-3,"gain":0.45}],"limit":1,"gain":0.637};
 
 /** Every sound name. */
 export type Name =
@@ -585,6 +643,10 @@ export type Name =
   | "message-send"
   | "trash"
   | "page-turn"
+  | "pause"
+  | "unpause"
+  | "save"
+  | "inventory"
   | "coin"
   | "coin-soft"
   | "coin-double"
@@ -635,6 +697,7 @@ export type Name =
   | "stab"
   | "sword-clash"
   | "sword-draw"
+  | "whip"
   | "body-fall"
   | "explosion"
   | "explosion-small"
@@ -678,6 +741,7 @@ export type Name =
   | "machine-gun"
   | "shell-casing"
   | "flamethrower"
+  | "cannon"
   | "grenade-launch"
   | "step-grass"
   | "step-stone"
@@ -737,9 +801,11 @@ export type Name =
   | "lever"
   | "button"
   | "ratchet"
+  | "ladder"
   | "machine"
   | "engine-idle"
   | "force-field"
+  | "fire-loop"
   | "whoosh"
   | "swing"
   | "dash"
@@ -755,6 +821,7 @@ export type Name =
   | "pot-break"
   | "metal-clang"
   | "rock-crumble"
+  | "swim"
   | "ignite"
   | "bat-flap"
   | "slime-blob"
@@ -768,9 +835,13 @@ export type Name =
   | "zombie-groan"
   | "roar"
   | "dog-bark"
+  | "owl-hoot"
+  | "snake-hiss"
+  | "wolf-howl"
   | "cat-meow"
   | "rain-loop"
   | "wind-loop"
+  | "cricket-loop"
   | "thunder-far"
   | "rain-drop"
   | "bird-chirp"
@@ -796,6 +867,13 @@ export type Name =
   | "car-crash"
   | "car-horn"
   | "boost"
+  | "gear-shift"
+  | "horn-truck"
+  | "car-door"
+  | "backup-beep"
+  | "car-pass"
+  | "engine-stop"
+  | "tire-skid"
   | "race-light"
   | "jumpscare"
   | "dread-drone"
@@ -812,6 +890,9 @@ export type Name =
   | "watering-can"
   | "harvest"
   | "fishing-cast"
+  | "hammer-hit"
+  | "saw-cut"
+  | "drill"
   | "fish-bite"
   | "computer-beep"
   | "scan"
@@ -826,4 +907,10 @@ export type Name =
   | "combo-chain"
   | "line-clear"
   | "piece-lock"
-  | "merge";
+  | "merge"
+  | "whistle"
+  | "bounce"
+  | "ball-kick"
+  | "net-swish"
+  | "crowd-cheer"
+  | "racquet";

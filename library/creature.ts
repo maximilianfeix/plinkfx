@@ -95,6 +95,30 @@ export default def("creature", {
       { wave: "noise" as const, bp: 1500, q: 1, at, a: 0.002, d: 0.06, shape: -4, gain: 0.3 },
     ]),
   }],
+  "owl-hoot": ["Owl hoots twice", {
+    vary: 0.4,
+    verb: [0.4, 0.18],
+    layers: [
+      { wave: "sine", freq: 430, to: 380, vib: [5, 0.25], formant: [500, 1200, 2500], a: 0.04, h: 0.1, d: 0.16, shape: -3 },
+      { wave: "sine", freq: 460, to: 340, vib: [4.5, 0.3], formant: [480, 1100, 2400], at: 0.4, a: 0.05, h: 0.2, d: 0.28, shape: -3 },
+    ],
+  }],
+  "snake-hiss": ["Snake hiss", {
+    varyF: 2,
+    layers: [
+      { wave: "noise", hp: 2800, a: 0.06, h: 0.35, d: 0.22, shape: -3 },
+      { wave: "noise", bp: 6500, q: 2.5, a: 0.08, h: 0.3, d: 0.18, shape: -3, gain: 0.4 },
+    ],
+  }],
+  "wolf-howl": ["Wolf howl: it rises, holds and falls", {
+    vary: 0.45,
+    verb: [0.5, 0.22],
+    layers: [
+      { wave: "saw", freq: 260, to: 420, sweep: 0.4, formant: [500, 1400, 2500], lp: 2400, a: 0.1, h: 0.45, d: 0.65, shape: -3, gain: 0.7 },
+      { wave: "sine", freq: 260, to: 420, sweep: 0.4, a: 0.1, h: 0.45, d: 0.55, shape: -3, gain: 0.35 },
+      { wave: "noise", bp: 1100, q: 1.5, a: 0.15, h: 0.35, d: 0.35, gain: 0.1 },
+    ],
+  }],
   "cat-meow": ["Cat meows", {
     vary: 1.5,
     layers: [

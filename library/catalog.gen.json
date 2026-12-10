@@ -83,6 +83,10 @@
   "puzzle": {
    "title": "Puzzle",
    "target": -17
+  },
+  "sports": {
+   "title": "Sports",
+   "target": -16
   }
  },
  "sounds": [
@@ -2611,6 +2615,322 @@
      "lufsMax": -19.35,
      "truePeak": -3.92,
      "duration": 0.22
+    }
+   ]
+  },
+  {
+   "name": "pause",
+   "id": "pause",
+   "cat": "ui",
+   "desc": "Pause: a soft drop, the game steps back",
+   "gain": 0.616,
+   "limited": false,
+   "m": {
+    "peak": -2.56,
+    "truePeak": -2.56,
+    "lufsMax": -20.11,
+    "duration": 0.17,
+    "centroid": 725
+   },
+   "env": [
+    0.72,
+    1,
+    0.98,
+    0.93,
+    0.89,
+    0.87,
+    0.8,
+    0.75,
+    0.7,
+    0.66,
+    0.65,
+    0.63,
+    0.58,
+    0.53,
+    0.52,
+    0.49,
+    0.44,
+    0.43,
+    0.4,
+    0.36,
+    0.37,
+    0.35,
+    0.31,
+    0.29,
+    0.27,
+    0.26,
+    0.24,
+    0.22,
+    0.21,
+    0.19,
+    0.17,
+    0.16,
+    0.15,
+    0.13,
+    0.12,
+    0.1,
+    0.09,
+    0.08,
+    0.06,
+    0.04
+   ],
+   "takes": [
+    {
+     "lufsMax": -20.11,
+     "truePeak": -2.56,
+     "duration": 0.17
+    },
+    {
+     "lufsMax": -19.92,
+     "truePeak": -2.57,
+     "duration": 0.17
+    },
+    {
+     "lufsMax": -20.03,
+     "truePeak": -2.53,
+     "duration": 0.17
+    },
+    {
+     "lufsMax": -19.94,
+     "truePeak": -2.66,
+     "duration": 0.17
+    }
+   ]
+  },
+  {
+   "name": "unpause",
+   "id": "unpause",
+   "cat": "ui",
+   "desc": "Unpause: a soft rise, the game steps forward",
+   "gain": 0.617,
+   "limited": false,
+   "m": {
+    "peak": -2.93,
+    "truePeak": -2.93,
+    "lufsMax": -20.11,
+    "duration": 0.17,
+    "centroid": 500
+   },
+   "env": [
+    0.44,
+    0.88,
+    1,
+    0.98,
+    0.92,
+    0.84,
+    0.84,
+    0.77,
+    0.71,
+    0.71,
+    0.66,
+    0.59,
+    0.61,
+    0.57,
+    0.54,
+    0.48,
+    0.49,
+    0.45,
+    0.41,
+    0.38,
+    0.38,
+    0.35,
+    0.33,
+    0.31,
+    0.28,
+    0.26,
+    0.25,
+    0.24,
+    0.22,
+    0.2,
+    0.18,
+    0.17,
+    0.15,
+    0.14,
+    0.12,
+    0.11,
+    0.1,
+    0.08,
+    0.06,
+    0.05
+   ],
+   "takes": [
+    {
+     "lufsMax": -20.11,
+     "truePeak": -2.93,
+     "duration": 0.17
+    },
+    {
+     "lufsMax": -19.92,
+     "truePeak": -3,
+     "duration": 0.18
+    },
+    {
+     "lufsMax": -20.03,
+     "truePeak": -2.94,
+     "duration": 0.17
+    },
+    {
+     "lufsMax": -19.94,
+     "truePeak": -2.97,
+     "duration": 0.18
+    }
+   ]
+  },
+  {
+   "name": "save",
+   "id": "save",
+   "cat": "ui",
+   "desc": "Game saved: two quiet notes",
+   "gain": 0.23,
+   "limited": false,
+   "m": {
+    "peak": -11.43,
+    "truePeak": -11.42,
+    "lufsMax": -20.26,
+    "duration": 0.76,
+    "centroid": 1038
+   },
+   "env": [
+    0.93,
+    0.93,
+    0.93,
+    0.88,
+    0.94,
+    1,
+    0.97,
+    0.97,
+    0.93,
+    0.8,
+    0.65,
+    0.55,
+    0.45,
+    0.37,
+    0.32,
+    0.27,
+    0.23,
+    0.21,
+    0.21,
+    0.21,
+    0.21,
+    0.2,
+    0.18,
+    0.17,
+    0.15,
+    0.13,
+    0.12,
+    0.11,
+    0.1,
+    0.08,
+    0.07,
+    0.07,
+    0.06,
+    0.06,
+    0.05,
+    0.05,
+    0.05,
+    0.04,
+    0.04,
+    0.04
+   ],
+   "takes": [
+    {
+     "lufsMax": -20.26,
+     "truePeak": -11.42,
+     "duration": 0.76
+    },
+    {
+     "lufsMax": -19.67,
+     "truePeak": -10.75,
+     "duration": 0.8
+    },
+    {
+     "lufsMax": -19.66,
+     "truePeak": -10.75,
+     "duration": 0.81
+    },
+    {
+     "lufsMax": -20.34,
+     "truePeak": -11.98,
+     "duration": 0.65
+    }
+   ]
+  },
+  {
+   "name": "inventory",
+   "id": "inventory",
+   "cat": "ui",
+   "desc": "Open a pack: cloth rustle and a buckle",
+   "gain": 1.9,
+   "limited": false,
+   "m": {
+    "peak": -1.51,
+    "truePeak": -1.51,
+    "lufsMax": -20.24,
+    "duration": 0.17,
+    "centroid": 5119
+   },
+   "env": [
+    0.35,
+    0.51,
+    0.64,
+    0.71,
+    0.81,
+    0.81,
+    0.81,
+    0.87,
+    0.83,
+    0.88,
+    0.71,
+    0.73,
+    0.7,
+    0.6,
+    0.66,
+    0.61,
+    0.56,
+    0.54,
+    0.5,
+    0.45,
+    0.51,
+    0.45,
+    0.45,
+    1,
+    0.82,
+    0.59,
+    0.47,
+    0.37,
+    0.26,
+    0.26,
+    0.24,
+    0.21,
+    0.21,
+    0.19,
+    0.2,
+    0.17,
+    0.16,
+    0.14,
+    0.11,
+    0.07
+   ],
+   "takes": [
+    {
+     "lufsMax": -20.24,
+     "truePeak": -1.51,
+     "duration": 0.17
+    },
+    {
+     "lufsMax": -20.35,
+     "truePeak": -1.47,
+     "duration": 0.18
+    },
+    {
+     "lufsMax": -19.58,
+     "truePeak": -2.82,
+     "duration": 0.17
+    },
+    {
+     "lufsMax": -20.13,
+     "truePeak": -2.03,
+     "duration": 0.18
     }
    ]
   },
@@ -6565,6 +6885,85 @@
    ]
   },
   {
+   "name": "whip",
+   "id": "whip",
+   "cat": "hit",
+   "desc": "Whip crack: a rising swish and a snap",
+   "gain": 0.81,
+   "limited": true,
+   "m": {
+    "peak": -1.51,
+    "truePeak": -1.16,
+    "lufsMax": -15.42,
+    "duration": 0.28,
+    "centroid": 1811
+   },
+   "env": [
+    0.13,
+    0.24,
+    0.27,
+    0.35,
+    0.38,
+    0.39,
+    0.35,
+    0.34,
+    0.31,
+    0.29,
+    0.27,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.95,
+    0.97,
+    1,
+    0.96,
+    0.84,
+    0.86,
+    0.6,
+    0.64,
+    0.65,
+    0.44,
+    0.56,
+    0.45,
+    0.47,
+    0.47,
+    0.41,
+    0.33,
+    0.3,
+    0.23,
+    0.2,
+    0.16,
+    0.12,
+    0.06
+   ],
+   "takes": [
+    {
+     "lufsMax": -15.42,
+     "truePeak": -1.16,
+     "duration": 0.28
+    },
+    {
+     "lufsMax": -16.73,
+     "truePeak": -1.3,
+     "duration": 0.28
+    },
+    {
+     "lufsMax": -15.47,
+     "truePeak": -1.49,
+     "duration": 0.28
+    },
+    {
+     "lufsMax": -15.52,
+     "truePeak": -1.48,
+     "duration": 0.28
+    }
+   ]
+  },
+  {
    "name": "body-fall",
    "id": "bodyFall",
    "cat": "hit",
@@ -9958,6 +10357,85 @@
      "lufsMax": -16.16,
      "truePeak": -7.1,
      "duration": 0.86
+    }
+   ]
+  },
+  {
+   "name": "cannon",
+   "id": "cannon",
+   "cat": "shoot",
+   "desc": "Cannon: a deep blast and a rolling tail",
+   "gain": 0.315,
+   "limited": true,
+   "m": {
+    "peak": -2.48,
+    "truePeak": -1.19,
+    "lufsMax": -19.26,
+    "duration": 1.27,
+    "centroid": 3900
+   },
+   "env": [
+    1,
+    0.8,
+    0.8,
+    0.64,
+    0.61,
+    0.51,
+    0.55,
+    0.57,
+    0.57,
+    0.49,
+    0.46,
+    0.33,
+    0.31,
+    0.26,
+    0.25,
+    0.19,
+    0.29,
+    0.2,
+    0.25,
+    0.17,
+    0.16,
+    0.18,
+    0.13,
+    0.14,
+    0.1,
+    0.09,
+    0.07,
+    0.07,
+    0.04,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.04,
+    0.04,
+    0.03,
+    0.03,
+    0.02,
+    0.03,
+    0.02
+   ],
+   "takes": [
+    {
+     "lufsMax": -19.26,
+     "truePeak": -1.19,
+     "duration": 1.27
+    },
+    {
+     "lufsMax": -19.75,
+     "truePeak": -2.54,
+     "duration": 1.13
+    },
+    {
+     "lufsMax": -18.57,
+     "truePeak": -2.7,
+     "duration": 1.25
+    },
+    {
+     "lufsMax": -19.03,
+     "truePeak": -1.88,
+     "duration": 1.25
     }
    ]
   },
@@ -14623,6 +15101,85 @@
    ]
   },
   {
+   "name": "ladder",
+   "id": "ladder",
+   "cat": "mechanic",
+   "desc": "Climb one rung: wood knock and a scuff",
+   "gain": 0.67,
+   "limited": true,
+   "m": {
+    "peak": -1.51,
+    "truePeak": -1.46,
+    "lufsMax": -18.02,
+    "duration": 0.2,
+    "centroid": 503
+   },
+   "env": [
+    1,
+    0.98,
+    0.96,
+    1,
+    0.94,
+    0.88,
+    0.79,
+    0.79,
+    0.71,
+    0.62,
+    0.61,
+    0.63,
+    0.4,
+    0.42,
+    0.39,
+    0.36,
+    0.35,
+    0.35,
+    0.3,
+    0.25,
+    0.21,
+    0.23,
+    0.17,
+    0.18,
+    0.15,
+    0.15,
+    0.13,
+    0.1,
+    0.09,
+    0.08,
+    0.07,
+    0.07,
+    0.06,
+    0.05,
+    0.05,
+    0.04,
+    0.04,
+    0.03,
+    0.03,
+    0.02
+   ],
+   "takes": [
+    {
+     "lufsMax": -18.02,
+     "truePeak": -1.46,
+     "duration": 0.2
+    },
+    {
+     "lufsMax": -19.57,
+     "truePeak": -1.5,
+     "duration": 0.19
+    },
+    {
+     "lufsMax": -17.52,
+     "truePeak": -1.49,
+     "duration": 0.2
+    },
+    {
+     "lufsMax": -17.77,
+     "truePeak": -1.49,
+     "duration": 0.19
+    }
+   ]
+  },
+  {
    "name": "machine",
    "id": "machine",
    "cat": "mechanic",
@@ -14857,6 +15414,86 @@
     {
      "lufsMax": -17.44,
      "truePeak": -8.64,
+     "duration": 3
+    }
+   ]
+  },
+  {
+   "name": "fire-loop",
+   "id": "fireLoop",
+   "cat": "world",
+   "desc": "Campfire, seamless loop",
+   "gain": 1.67,
+   "limited": false,
+   "loop": true,
+   "m": {
+    "peak": -3.31,
+    "truePeak": -3.25,
+    "lufsMax": -16.92,
+    "duration": 3,
+    "centroid": 2062
+   },
+   "env": [
+    0.98,
+    0.74,
+    0.79,
+    0.84,
+    0.87,
+    0.97,
+    0.9,
+    0.9,
+    0.89,
+    0.89,
+    0.85,
+    0.93,
+    0.93,
+    0.77,
+    0.82,
+    0.9,
+    0.92,
+    0.85,
+    0.85,
+    0.78,
+    0.84,
+    1,
+    0.88,
+    0.91,
+    0.9,
+    0.78,
+    0.81,
+    0.83,
+    0.83,
+    0.78,
+    0.85,
+    0.81,
+    0.86,
+    0.94,
+    0.77,
+    0.89,
+    0.99,
+    0.86,
+    0.87,
+    0.87
+   ],
+   "takes": [
+    {
+     "lufsMax": -16.92,
+     "truePeak": -3.25,
+     "duration": 3
+    },
+    {
+     "lufsMax": -17.23,
+     "truePeak": -4.36,
+     "duration": 3
+    },
+    {
+     "lufsMax": -16.49,
+     "truePeak": -3.77,
+     "duration": 3
+    },
+    {
+     "lufsMax": -17.28,
+     "truePeak": -3.61,
      "duration": 3
     }
    ]
@@ -16047,6 +16684,85 @@
    ]
   },
   {
+   "name": "swim",
+   "id": "swim",
+   "cat": "world",
+   "desc": "One swim stroke: reach, pull and a splash",
+   "gain": 3.03,
+   "limited": false,
+   "m": {
+    "peak": -1.51,
+    "truePeak": -1.5,
+    "lufsMax": -16.98,
+    "duration": 0.3,
+    "centroid": 3164
+   },
+   "env": [
+    0.23,
+    0.36,
+    0.46,
+    0.59,
+    0.54,
+    0.72,
+    0.73,
+    0.68,
+    0.59,
+    0.6,
+    0.47,
+    0.43,
+    0.4,
+    0.29,
+    0.47,
+    1,
+    1,
+    1,
+    0.85,
+    0.88,
+    0.94,
+    0.88,
+    0.92,
+    0.75,
+    0.66,
+    0.57,
+    0.47,
+    0.41,
+    0.38,
+    0.34,
+    0.27,
+    0.24,
+    0.2,
+    0.19,
+    0.17,
+    0.15,
+    0.13,
+    0.1,
+    0.07,
+    0.06
+   ],
+   "takes": [
+    {
+     "lufsMax": -16.98,
+     "truePeak": -1.5,
+     "duration": 0.3
+    },
+    {
+     "lufsMax": -17.55,
+     "truePeak": -1.5,
+     "duration": 0.29
+    },
+    {
+     "lufsMax": -16.81,
+     "truePeak": -1.5,
+     "duration": 0.3
+    },
+    {
+     "lufsMax": -17.15,
+     "truePeak": -1.49,
+     "duration": 0.29
+    }
+   ]
+  },
+  {
    "name": "ignite",
    "id": "ignite",
    "cat": "world",
@@ -17074,6 +17790,243 @@
    ]
   },
   {
+   "name": "owl-hoot",
+   "id": "owlHoot",
+   "cat": "creature",
+   "desc": "Owl hoots twice",
+   "gain": 0.466,
+   "limited": false,
+   "m": {
+    "peak": -7.94,
+    "truePeak": -7.94,
+    "lufsMax": -16.91,
+    "duration": 1.55,
+    "centroid": 424
+   },
+   "env": [
+    0.7,
+    0.71,
+    0.71,
+    0.67,
+    0.5,
+    0.41,
+    0.31,
+    0.29,
+    0.27,
+    0.19,
+    0.73,
+    0.96,
+    1,
+    0.97,
+    0.91,
+    0.9,
+    0.79,
+    0.74,
+    0.6,
+    0.5,
+    0.54,
+    0.26,
+    0.3,
+    0.24,
+    0.26,
+    0.17,
+    0.17,
+    0.15,
+    0.13,
+    0.13,
+    0.09,
+    0.08,
+    0.08,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.03,
+    0.02,
+    0.03
+   ],
+   "takes": [
+    {
+     "lufsMax": -16.91,
+     "truePeak": -7.94,
+     "duration": 1.55
+    },
+    {
+     "lufsMax": -17.01,
+     "truePeak": -7.45,
+     "duration": 1.51
+    },
+    {
+     "lufsMax": -16.75,
+     "truePeak": -7.4,
+     "duration": 1.52
+    },
+    {
+     "lufsMax": -17.34,
+     "truePeak": -8.28,
+     "duration": 1.48
+    }
+   ]
+  },
+  {
+   "name": "snake-hiss",
+   "id": "snakeHiss",
+   "cat": "creature",
+   "desc": "Snake hiss",
+   "gain": 0.187,
+   "limited": false,
+   "m": {
+    "peak": -10.62,
+    "truePeak": -10.1,
+    "lufsMax": -17.02,
+    "duration": 0.63,
+    "centroid": 12062
+   },
+   "env": [
+    0.47,
+    0.61,
+    0.84,
+    0.91,
+    0.93,
+    0.92,
+    1,
+    1,
+    1,
+    0.95,
+    0.96,
+    0.96,
+    0.98,
+    0.96,
+    1,
+    0.96,
+    0.96,
+    0.97,
+    0.92,
+    0.99,
+    0.94,
+    0.94,
+    0.99,
+    0.95,
+    0.99,
+    0.97,
+    0.91,
+    0.8,
+    0.8,
+    0.7,
+    0.6,
+    0.52,
+    0.44,
+    0.41,
+    0.35,
+    0.31,
+    0.25,
+    0.2,
+    0.17,
+    0.11
+   ],
+   "takes": [
+    {
+     "lufsMax": -17.02,
+     "truePeak": -10.1,
+     "duration": 0.63
+    },
+    {
+     "lufsMax": -16.97,
+     "truePeak": -9.74,
+     "duration": 0.64
+    },
+    {
+     "lufsMax": -17.06,
+     "truePeak": -9.95,
+     "duration": 0.63
+    },
+    {
+     "lufsMax": -17,
+     "truePeak": -9.6,
+     "duration": 0.64
+    }
+   ]
+  },
+  {
+   "name": "wolf-howl",
+   "id": "wolfHowl",
+   "cat": "creature",
+   "desc": "Wolf howl: it rises, holds and falls",
+   "gain": 0.594,
+   "limited": false,
+   "m": {
+    "peak": -7.12,
+    "truePeak": -7.1,
+    "lufsMax": -16.91,
+    "duration": 1.55,
+    "centroid": 1509
+   },
+   "env": [
+    0.47,
+    0.69,
+    0.79,
+    0.88,
+    0.85,
+    0.86,
+    0.83,
+    0.86,
+    1,
+    0.93,
+    0.76,
+    0.92,
+    0.77,
+    0.79,
+    0.71,
+    0.7,
+    0.61,
+    0.57,
+    0.53,
+    0.48,
+    0.43,
+    0.39,
+    0.36,
+    0.29,
+    0.26,
+    0.23,
+    0.21,
+    0.19,
+    0.16,
+    0.14,
+    0.11,
+    0.09,
+    0.07,
+    0.07,
+    0.06,
+    0.05,
+    0.05,
+    0.04,
+    0.04,
+    0.03
+   ],
+   "takes": [
+    {
+     "lufsMax": -16.91,
+     "truePeak": -7.1,
+     "duration": 1.55
+    },
+    {
+     "lufsMax": -17.06,
+     "truePeak": -7.02,
+     "duration": 1.5
+    },
+    {
+     "lufsMax": -17.03,
+     "truePeak": -7.1,
+     "duration": 1.57
+    },
+    {
+     "lufsMax": -17.01,
+     "truePeak": -6.81,
+     "duration": 1.48
+    }
+   ]
+  },
+  {
    "name": "cat-meow",
    "id": "catMeow",
    "cat": "creature",
@@ -17308,6 +18261,86 @@
     {
      "lufsMax": -17.81,
      "truePeak": -5.55,
+     "duration": 3
+    }
+   ]
+  },
+  {
+   "name": "cricket-loop",
+   "id": "cricketLoop",
+   "cat": "nature",
+   "desc": "Night crickets, seamless loop",
+   "gain": 1.3,
+   "limited": false,
+   "loop": true,
+   "m": {
+    "peak": -3.29,
+    "truePeak": -3.2,
+    "lufsMax": -18.08,
+    "duration": 3,
+    "centroid": 5149
+   },
+   "env": [
+    0.34,
+    0.35,
+    0.33,
+    0.36,
+    0.34,
+    1,
+    0.41,
+    0.97,
+    0.38,
+    0.36,
+    0.36,
+    0.99,
+    0.37,
+    0.98,
+    0.37,
+    0.37,
+    0.37,
+    0.36,
+    0.97,
+    0.38,
+    0.98,
+    0.37,
+    0.36,
+    0.36,
+    0.37,
+    0.98,
+    0.35,
+    0.97,
+    0.37,
+    0.37,
+    0.37,
+    0.38,
+    0.98,
+    0.38,
+    0.98,
+    0.37,
+    0.38,
+    0.36,
+    0.4,
+    0.35
+   ],
+   "takes": [
+    {
+     "lufsMax": -18.08,
+     "truePeak": -3.2,
+     "duration": 3
+    },
+    {
+     "lufsMax": -18.05,
+     "truePeak": -3.02,
+     "duration": 3
+    },
+    {
+     "lufsMax": -17.91,
+     "truePeak": -3.09,
+     "duration": 3
+    },
+    {
+     "lufsMax": -17.99,
+     "truePeak": -3.17,
      "duration": 3
     }
    ]
@@ -19288,6 +20321,559 @@
    ]
   },
   {
+   "name": "gear-shift",
+   "id": "gearShift",
+   "cat": "vehicle",
+   "desc": "Gear change: a clunk, then the revs dip and climb",
+   "gain": 0.424,
+   "limited": false,
+   "m": {
+    "peak": -4.23,
+    "truePeak": -4.23,
+    "lufsMax": -15.98,
+    "duration": 0.49,
+    "centroid": 654
+   },
+   "env": [
+    0.65,
+    0.62,
+    0.53,
+    0.49,
+    0.39,
+    0.81,
+    0.57,
+    0.36,
+    0.16,
+    0.1,
+    0.39,
+    0.66,
+    1,
+    0.72,
+    0.99,
+    0.98,
+    0.73,
+    0.98,
+    0.97,
+    0.97,
+    0.96,
+    0.94,
+    0.96,
+    0.93,
+    0.9,
+    0.87,
+    0.83,
+    0.78,
+    0.73,
+    0.68,
+    0.63,
+    0.58,
+    0.49,
+    0.44,
+    0.4,
+    0.36,
+    0.29,
+    0.25,
+    0.18,
+    0.13
+   ],
+   "takes": [
+    {
+     "lufsMax": -15.98,
+     "truePeak": -4.23,
+     "duration": 0.49
+    },
+    {
+     "lufsMax": -16.05,
+     "truePeak": -4.2,
+     "duration": 0.49
+    },
+    {
+     "lufsMax": -16.07,
+     "truePeak": -4.21,
+     "duration": 0.48
+    },
+    {
+     "lufsMax": -15.87,
+     "truePeak": -4.26,
+     "duration": 0.5
+    }
+   ]
+  },
+  {
+   "name": "horn-truck",
+   "id": "hornTruck",
+   "cat": "vehicle",
+   "desc": "Low air horn, two blasts",
+   "gain": 0.417,
+   "limited": false,
+   "m": {
+    "peak": -4.67,
+    "truePeak": -4.67,
+    "lufsMax": -15.99,
+    "duration": 1.12,
+    "centroid": 1438
+   },
+   "env": [
+    0.99,
+    1,
+    1,
+    0.99,
+    0.96,
+    0.94,
+    0.93,
+    0.93,
+    0.93,
+    0.93,
+    0.93,
+    0.93,
+    0.92,
+    0.63,
+    0.35,
+    0.03,
+    0,
+    0,
+    0.76,
+    1,
+    1,
+    0.99,
+    0.98,
+    0.95,
+    0.92,
+    0.93,
+    0.93,
+    0.93,
+    0.93,
+    0.93,
+    0.92,
+    0.91,
+    0.9,
+    0.88,
+    0.87,
+    0.87,
+    0.87,
+    0.78,
+    0.52,
+    0.3
+   ],
+   "takes": [
+    {
+     "lufsMax": -15.99,
+     "truePeak": -4.67,
+     "duration": 1.12
+    },
+    {
+     "lufsMax": -15.99,
+     "truePeak": -4.67,
+     "duration": 1.12
+    },
+    {
+     "lufsMax": -15.99,
+     "truePeak": -4.67,
+     "duration": 1.12
+    },
+    {
+     "lufsMax": -16,
+     "truePeak": -4.67,
+     "duration": 1.12
+    }
+   ]
+  },
+  {
+   "name": "car-door",
+   "id": "carDoor",
+   "cat": "vehicle",
+   "desc": "Car door slams",
+   "gain": 0.776,
+   "limited": true,
+   "m": {
+    "peak": -1.51,
+    "truePeak": -1.46,
+    "lufsMax": -18.96,
+    "duration": 0.18,
+    "centroid": 864
+   },
+   "env": [
+    0.97,
+    1,
+    1,
+    0.97,
+    0.86,
+    0.76,
+    0.71,
+    0.78,
+    0.78,
+    0.53,
+    0.57,
+    0.46,
+    0.5,
+    0.41,
+    0.46,
+    0.36,
+    0.29,
+    0.31,
+    0.22,
+    0.24,
+    0.22,
+    0.18,
+    0.17,
+    0.15,
+    0.15,
+    0.13,
+    0.11,
+    0.1,
+    0.09,
+    0.08,
+    0.07,
+    0.07,
+    0.06,
+    0.05,
+    0.05,
+    0.04,
+    0.03,
+    0.03,
+    0.02,
+    0.02
+   ],
+   "takes": [
+    {
+     "lufsMax": -18.96,
+     "truePeak": -1.46,
+     "duration": 0.18
+    },
+    {
+     "lufsMax": -20.43,
+     "truePeak": -1.48,
+     "duration": 0.17
+    },
+    {
+     "lufsMax": -18.46,
+     "truePeak": -1.34,
+     "duration": 0.19
+    },
+    {
+     "lufsMax": -19.83,
+     "truePeak": -1.09,
+     "duration": 0.17
+    }
+   ]
+  },
+  {
+   "name": "backup-beep",
+   "id": "backupBeep",
+   "cat": "vehicle",
+   "desc": "Reversing alarm: two beeps",
+   "gain": 0.213,
+   "limited": false,
+   "m": {
+    "peak": -12.56,
+    "truePeak": -12.56,
+    "lufsMax": -16.01,
+    "duration": 0.57,
+    "centroid": 2115
+   },
+   "env": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.95,
+    0.75,
+    0.45,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.85,
+    0.61
+   ],
+   "takes": [
+    {
+     "lufsMax": -16.01,
+     "truePeak": -12.56,
+     "duration": 0.57
+    },
+    {
+     "lufsMax": -16,
+     "truePeak": -12.56,
+     "duration": 0.56
+    },
+    {
+     "lufsMax": -16.01,
+     "truePeak": -12.56,
+     "duration": 0.57
+    },
+    {
+     "lufsMax": -15.99,
+     "truePeak": -12.56,
+     "duration": 0.56
+    }
+   ]
+  },
+  {
+   "name": "car-pass",
+   "id": "carPass",
+   "cat": "vehicle",
+   "desc": "A car drives past: the pitch rises, then falls",
+   "gain": 0.432,
+   "limited": false,
+   "m": {
+    "peak": -4.81,
+    "truePeak": -4.81,
+    "lufsMax": -16.04,
+    "duration": 0.72,
+    "centroid": 1462
+   },
+   "env": [
+    0.8,
+    0.97,
+    0.96,
+    1,
+    0.9,
+    0.89,
+    0.82,
+    0.75,
+    0.72,
+    0.67,
+    0.58,
+    0.59,
+    0.53,
+    0.57,
+    0.44,
+    0.67,
+    0.85,
+    0.85,
+    0.85,
+    0.82,
+    0.79,
+    0.75,
+    0.74,
+    0.7,
+    0.66,
+    0.61,
+    0.59,
+    0.54,
+    0.51,
+    0.47,
+    0.42,
+    0.4,
+    0.35,
+    0.33,
+    0.28,
+    0.26,
+    0.23,
+    0.17,
+    0.14,
+    0.1
+   ],
+   "takes": [
+    {
+     "lufsMax": -16.04,
+     "truePeak": -4.81,
+     "duration": 0.72
+    },
+    {
+     "lufsMax": -16.02,
+     "truePeak": -5.33,
+     "duration": 0.7
+    },
+    {
+     "lufsMax": -16,
+     "truePeak": -4.86,
+     "duration": 0.72
+    },
+    {
+     "lufsMax": -15.91,
+     "truePeak": -5.11,
+     "duration": 0.69
+    }
+   ]
+  },
+  {
+   "name": "engine-stop",
+   "id": "engineStop",
+   "cat": "vehicle",
+   "desc": "Engine sputters and dies",
+   "gain": 0.431,
+   "limited": false,
+   "m": {
+    "peak": -3.19,
+    "truePeak": -3.18,
+    "lufsMax": -16.08,
+    "duration": 0.51,
+    "centroid": 363
+   },
+   "env": [
+    0.71,
+    0.9,
+    0.94,
+    0.73,
+    0.91,
+    0.98,
+    0.87,
+    0.96,
+    0.75,
+    0.94,
+    0.72,
+    0.96,
+    0.62,
+    0.96,
+    0.7,
+    0.97,
+    0.72,
+    0.68,
+    1,
+    0.66,
+    0.97,
+    0.71,
+    0.95,
+    0.92,
+    0.56,
+    0.94,
+    0.6,
+    0.45,
+    0.81,
+    0.45,
+    0.35,
+    0.63,
+    0.36,
+    0.35,
+    0.48,
+    0.17,
+    0.17,
+    0.28,
+    0.08,
+    0.08
+   ],
+   "takes": [
+    {
+     "lufsMax": -16.08,
+     "truePeak": -3.18,
+     "duration": 0.51
+    },
+    {
+     "lufsMax": -16.06,
+     "truePeak": -2.95,
+     "duration": 0.52
+    },
+    {
+     "lufsMax": -16.1,
+     "truePeak": -2.72,
+     "duration": 0.51
+    },
+    {
+     "lufsMax": -15.73,
+     "truePeak": -2.59,
+     "duration": 0.52
+    }
+   ]
+  },
+  {
+   "name": "tire-skid",
+   "id": "tireSkid",
+   "cat": "vehicle",
+   "desc": "Short locked-brake skid: grit, then a chirp",
+   "gain": 2.5,
+   "limited": false,
+   "m": {
+    "peak": -1.51,
+    "truePeak": -1.41,
+    "lufsMax": -16.14,
+    "duration": 0.23,
+    "centroid": 3156
+   },
+   "env": [
+    0.82,
+    0.84,
+    1,
+    0.9,
+    1,
+    0.89,
+    1,
+    0.91,
+    1,
+    0.96,
+    1,
+    0.95,
+    0.95,
+    0.86,
+    1,
+    0.85,
+    0.72,
+    0.65,
+    0.66,
+    0.69,
+    0.68,
+    0.61,
+    0.69,
+    0.53,
+    0.48,
+    0.48,
+    0.37,
+    0.33,
+    0.35,
+    0.32,
+    0.27,
+    0.24,
+    0.18,
+    0.14,
+    0.12,
+    0.15,
+    0.1,
+    0.11,
+    0.08,
+    0.04
+   ],
+   "takes": [
+    {
+     "lufsMax": -16.14,
+     "truePeak": -1.41,
+     "duration": 0.23
+    },
+    {
+     "lufsMax": -16.57,
+     "truePeak": -1.36,
+     "duration": 0.24
+    },
+    {
+     "lufsMax": -16.3,
+     "truePeak": -1.39,
+     "duration": 0.24
+    },
+    {
+     "lufsMax": -16.13,
+     "truePeak": -1.45,
+     "duration": 0.24
+    }
+   ]
+  },
+  {
    "name": "race-light",
    "id": "raceLight",
    "cat": "vehicle",
@@ -20552,6 +22138,243 @@
    ]
   },
   {
+   "name": "hammer-hit",
+   "id": "hammerHit",
+   "cat": "farm",
+   "desc": "Hammer strikes a nail",
+   "gain": 0.548,
+   "limited": false,
+   "m": {
+    "peak": -1.51,
+    "truePeak": -1.49,
+    "lufsMax": -16.81,
+    "duration": 0.26,
+    "centroid": 949
+   },
+   "env": [
+    1,
+    1,
+    0.93,
+    0.99,
+    0.97,
+    1,
+    1,
+    0.87,
+    0.8,
+    0.8,
+    0.68,
+    0.81,
+    0.55,
+    0.52,
+    0.55,
+    0.33,
+    0.48,
+    0.39,
+    0.35,
+    0.38,
+    0.36,
+    0.35,
+    0.31,
+    0.3,
+    0.24,
+    0.21,
+    0.19,
+    0.18,
+    0.17,
+    0.11,
+    0.13,
+    0.09,
+    0.08,
+    0.06,
+    0.05,
+    0.05,
+    0.04,
+    0.03,
+    0.03,
+    0.03
+   ],
+   "takes": [
+    {
+     "lufsMax": -16.81,
+     "truePeak": -1.49,
+     "duration": 0.26
+    },
+    {
+     "lufsMax": -18,
+     "truePeak": -1.5,
+     "duration": 0.26
+    },
+    {
+     "lufsMax": -16.14,
+     "truePeak": -1.48,
+     "duration": 0.27
+    },
+    {
+     "lufsMax": -17.43,
+     "truePeak": -1.5,
+     "duration": 0.26
+    }
+   ]
+  },
+  {
+   "name": "saw-cut",
+   "id": "sawCut",
+   "cat": "farm",
+   "desc": "Hand saw, two strokes through wood",
+   "gain": 1.31,
+   "limited": false,
+   "m": {
+    "peak": -3.15,
+    "truePeak": -3.08,
+    "lufsMax": -16.96,
+    "duration": 0.49,
+    "centroid": 4514
+   },
+   "env": [
+    0.82,
+    0.88,
+    0.75,
+    0.79,
+    0.93,
+    0.82,
+    0.78,
+    0.82,
+    0.72,
+    1,
+    0.79,
+    0.77,
+    0.56,
+    0.33,
+    0.13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.1,
+    0.5,
+    0.76,
+    0.73,
+    0.76,
+    0.88,
+    0.73,
+    0.68,
+    0.64,
+    0.7,
+    0.71,
+    0.75,
+    0.72,
+    0.67,
+    0.78,
+    0.43,
+    0.32,
+    0.15
+   ],
+   "takes": [
+    {
+     "lufsMax": -16.96,
+     "truePeak": -3.08,
+     "duration": 0.49
+    },
+    {
+     "lufsMax": -17.48,
+     "truePeak": -4.22,
+     "duration": 0.49
+    },
+    {
+     "lufsMax": -16.45,
+     "truePeak": -3.31,
+     "duration": 0.49
+    },
+    {
+     "lufsMax": -17.07,
+     "truePeak": -4.79,
+     "duration": 0.49
+    }
+   ]
+  },
+  {
+   "name": "drill",
+   "id": "drill",
+   "cat": "farm",
+   "desc": "Power drill, a short burst",
+   "gain": 0.21,
+   "limited": false,
+   "m": {
+    "peak": -9.36,
+    "truePeak": -9.36,
+    "lufsMax": -16.97,
+    "duration": 0.47,
+    "centroid": 1583
+   },
+   "env": [
+    0.82,
+    0.82,
+    0.95,
+    0.98,
+    1,
+    0.96,
+    0.93,
+    0.95,
+    0.91,
+    1,
+    0.93,
+    0.98,
+    0.88,
+    0.93,
+    0.97,
+    0.94,
+    0.95,
+    0.95,
+    0.99,
+    0.89,
+    0.94,
+    0.97,
+    0.89,
+    0.92,
+    0.96,
+    0.97,
+    0.93,
+    0.96,
+    0.99,
+    0.85,
+    0.92,
+    0.89,
+    0.74,
+    0.72,
+    0.64,
+    0.53,
+    0.41,
+    0.34,
+    0.27,
+    0.16
+   ],
+   "takes": [
+    {
+     "lufsMax": -16.97,
+     "truePeak": -9.36,
+     "duration": 0.47
+    },
+    {
+     "lufsMax": -17.01,
+     "truePeak": -9.36,
+     "duration": 0.48
+    },
+    {
+     "lufsMax": -16.98,
+     "truePeak": -9.17,
+     "duration": 0.47
+    },
+    {
+     "lufsMax": -16.97,
+     "truePeak": -8.98,
+     "duration": 0.48
+    }
+   ]
+  },
+  {
    "name": "fish-bite",
    "id": "fishBite",
    "cat": "farm",
@@ -21733,6 +23556,480 @@
      "lufsMax": -16.91,
      "truePeak": -3.54,
      "duration": 0.85
+    }
+   ]
+  },
+  {
+   "name": "whistle",
+   "id": "whistle",
+   "cat": "sports",
+   "desc": "Referee whistle: two sharp trills",
+   "gain": 0.192,
+   "limited": false,
+   "m": {
+    "peak": -13.14,
+    "truePeak": -13.14,
+    "lufsMax": -16.01,
+    "duration": 0.65,
+    "centroid": 7477
+   },
+   "env": [
+    1,
+    0.99,
+    1,
+    0.99,
+    0.99,
+    1,
+    1,
+    0.99,
+    0.99,
+    0.99,
+    1,
+    0.75,
+    0.43,
+    0.2,
+    0,
+    0,
+    0,
+    0,
+    0.81,
+    0.97,
+    0.97,
+    0.96,
+    0.97,
+    0.97,
+    0.97,
+    0.98,
+    0.98,
+    0.97,
+    0.96,
+    0.96,
+    0.99,
+    0.97,
+    0.98,
+    0.96,
+    0.97,
+    0.97,
+    0.96,
+    0.71,
+    0.45,
+    0.24
+   ],
+   "takes": [
+    {
+     "lufsMax": -16.01,
+     "truePeak": -13.14,
+     "duration": 0.65
+    },
+    {
+     "lufsMax": -16.01,
+     "truePeak": -13.06,
+     "duration": 0.65
+    },
+    {
+     "lufsMax": -16.01,
+     "truePeak": -13.05,
+     "duration": 0.65
+    },
+    {
+     "lufsMax": -16.01,
+     "truePeak": -13.04,
+     "duration": 0.65
+    }
+   ]
+  },
+  {
+   "name": "bounce",
+   "id": "bounce",
+   "cat": "sports",
+   "desc": "Ball bounces and settles",
+   "gain": 1.36,
+   "limited": true,
+   "m": {
+    "peak": -1.51,
+    "truePeak": -1.48,
+    "lufsMax": -17.47,
+    "duration": 0.49,
+    "centroid": 905
+   },
+   "env": [
+    1,
+    0.63,
+    0.38,
+    0.22,
+    0.1,
+    0.01,
+    0.01,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.44,
+    1,
+    0.58,
+    0.37,
+    0.17,
+    0.06,
+    0.01,
+    0,
+    0,
+    0,
+    1,
+    0.94,
+    0.48,
+    0.25,
+    0.13,
+    0.03,
+    0.01,
+    0.07,
+    0.88,
+    0.52,
+    0.3,
+    0.13,
+    0.05,
+    0.71,
+    0.65,
+    0.39,
+    0.17,
+    0.09
+   ],
+   "takes": [
+    {
+     "lufsMax": -17.47,
+     "truePeak": -1.48,
+     "duration": 0.49
+    },
+    {
+     "lufsMax": -17.42,
+     "truePeak": -1.46,
+     "duration": 0.49
+    },
+    {
+     "lufsMax": -17.23,
+     "truePeak": -1.48,
+     "duration": 0.49
+    },
+    {
+     "lufsMax": -17.26,
+     "truePeak": -1.4,
+     "duration": 0.5
+    }
+   ]
+  },
+  {
+   "name": "ball-kick",
+   "id": "ballKick",
+   "cat": "sports",
+   "desc": "Boot strikes a ball",
+   "gain": 0.328,
+   "limited": true,
+   "m": {
+    "peak": -1.33,
+    "truePeak": -1.3,
+    "lufsMax": -21.03,
+    "duration": 0.2,
+    "centroid": 2293
+   },
+   "env": [
+    1,
+    0.84,
+    0.81,
+    0.77,
+    0.72,
+    0.66,
+    0.66,
+    0.61,
+    0.53,
+    0.56,
+    0.54,
+    0.56,
+    0.52,
+    0.49,
+    0.52,
+    0.41,
+    0.44,
+    0.36,
+    0.36,
+    0.32,
+    0.28,
+    0.24,
+    0.25,
+    0.24,
+    0.22,
+    0.21,
+    0.23,
+    0.17,
+    0.17,
+    0.13,
+    0.15,
+    0.13,
+    0.14,
+    0.11,
+    0.11,
+    0.08,
+    0.08,
+    0.05,
+    0.05,
+    0.03
+   ],
+   "takes": [
+    {
+     "lufsMax": -21.03,
+     "truePeak": -1.3,
+     "duration": 0.2
+    },
+    {
+     "lufsMax": -22.44,
+     "truePeak": -1.67,
+     "duration": 0.19
+    },
+    {
+     "lufsMax": -21.75,
+     "truePeak": -1.84,
+     "duration": 0.2
+    },
+    {
+     "lufsMax": -21.33,
+     "truePeak": -2.29,
+     "duration": 0.21
+    }
+   ]
+  },
+  {
+   "name": "net-swish",
+   "id": "netSwish",
+   "cat": "sports",
+   "desc": "Ball drops through a net",
+   "gain": 1.17,
+   "limited": false,
+   "m": {
+    "peak": -1.51,
+    "truePeak": -1.43,
+    "lufsMax": -16.1,
+    "duration": 0.33,
+    "centroid": 6587
+   },
+   "env": [
+    0.67,
+    1,
+    0.98,
+    0.96,
+    0.93,
+    0.95,
+    0.86,
+    0.81,
+    0.8,
+    0.66,
+    0.77,
+    0.67,
+    0.6,
+    0.62,
+    0.57,
+    0.51,
+    0.49,
+    0.48,
+    0.5,
+    0.44,
+    0.39,
+    0.37,
+    0.35,
+    0.35,
+    0.3,
+    0.29,
+    0.27,
+    0.26,
+    0.27,
+    0.23,
+    0.21,
+    0.19,
+    0.18,
+    0.18,
+    0.15,
+    0.14,
+    0.11,
+    0.09,
+    0.08,
+    0.06
+   ],
+   "takes": [
+    {
+     "lufsMax": -16.1,
+     "truePeak": -1.43,
+     "duration": 0.33
+    },
+    {
+     "lufsMax": -16.4,
+     "truePeak": -1.38,
+     "duration": 0.35
+    },
+    {
+     "lufsMax": -15.5,
+     "truePeak": -1.1,
+     "duration": 0.34
+    },
+    {
+     "lufsMax": -16.21,
+     "truePeak": -1.49,
+     "duration": 0.35
+    }
+   ]
+  },
+  {
+   "name": "crowd-cheer",
+   "id": "crowdCheer",
+   "cat": "sports",
+   "desc": "A short cheer, one burst",
+   "gain": 0.705,
+   "limited": false,
+   "m": {
+    "peak": -6.56,
+    "truePeak": -5.53,
+    "lufsMax": -15.94,
+    "duration": 1.02,
+    "centroid": 8688
+   },
+   "env": [
+    0.45,
+    0.74,
+    0.87,
+    0.86,
+    0.91,
+    0.94,
+    0.93,
+    1,
+    0.98,
+    0.88,
+    0.95,
+    0.95,
+    0.9,
+    0.92,
+    0.9,
+    0.96,
+    0.88,
+    0.94,
+    0.87,
+    0.85,
+    0.79,
+    0.75,
+    0.77,
+    0.76,
+    0.71,
+    0.68,
+    0.66,
+    0.52,
+    0.48,
+    0.44,
+    0.43,
+    0.34,
+    0.27,
+    0.23,
+    0.25,
+    0.2,
+    0.16,
+    0.14,
+    0.1,
+    0.07
+   ],
+   "takes": [
+    {
+     "lufsMax": -15.94,
+     "truePeak": -5.53,
+     "duration": 1.02
+    },
+    {
+     "lufsMax": -16.4,
+     "truePeak": -6.62,
+     "duration": 1.05
+    },
+    {
+     "lufsMax": -15.63,
+     "truePeak": -7.03,
+     "duration": 1.03
+    },
+    {
+     "lufsMax": -16.02,
+     "truePeak": -5.48,
+     "duration": 1.04
+    }
+   ]
+  },
+  {
+   "name": "racquet",
+   "id": "racquet",
+   "cat": "sports",
+   "desc": "Racquet or paddle strikes a ball",
+   "gain": 0.637,
+   "limited": true,
+   "m": {
+    "peak": -1.51,
+    "truePeak": -1.5,
+    "lufsMax": -17.48,
+    "duration": 0.21,
+    "centroid": 845
+   },
+   "env": [
+    1,
+    1,
+    1,
+    0.98,
+    0.92,
+    0.86,
+    0.95,
+    0.78,
+    0.79,
+    0.71,
+    0.71,
+    0.71,
+    0.74,
+    0.7,
+    0.52,
+    0.44,
+    0.56,
+    0.45,
+    0.44,
+    0.33,
+    0.4,
+    0.35,
+    0.25,
+    0.25,
+    0.2,
+    0.23,
+    0.18,
+    0.21,
+    0.16,
+    0.16,
+    0.08,
+    0.08,
+    0.07,
+    0.06,
+    0.05,
+    0.05,
+    0.04,
+    0.03,
+    0.03,
+    0.02
+   ],
+   "takes": [
+    {
+     "lufsMax": -17.48,
+     "truePeak": -1.5,
+     "duration": 0.21
+    },
+    {
+     "lufsMax": -17.89,
+     "truePeak": -1.5,
+     "duration": 0.2
+    },
+    {
+     "lufsMax": -17.19,
+     "truePeak": -1.51,
+     "duration": 0.21
+    },
+    {
+     "lufsMax": -17.56,
+     "truePeak": -1.48,
+     "duration": 0.2
     }
    ]
   }

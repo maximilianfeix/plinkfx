@@ -191,6 +191,30 @@
   "45acbbf65df8c7df",
   "40191d8ff099ec7e"
  ],
+ "pause": [
+  "93b34ba8831777f0",
+  "abceac0b30cf86f8",
+  "6468d79f6a8916eb",
+  "d8d5e3b359a5f44b"
+ ],
+ "unpause": [
+  "fd46d7e05072d884",
+  "2377144b77c38011",
+  "5d39f0207b7fbea7",
+  "c0042b0080dfc191"
+ ],
+ "save": [
+  "9c205140c842fc98",
+  "551387a72cbd02b3",
+  "cc1625627b510171",
+  "1535da29bd4277b3"
+ ],
+ "inventory": [
+  "0865ca1b4675cfbc",
+  "457b9143fa072cc0",
+  "5f0c7fe8dc4236be",
+  "e504efe22d19feae"
+ ],
  "coin": [
   "588dd1fd6ec158fc",
   "a6ecb184a46755f5",
@@ -491,6 +515,12 @@
   "3c4854157d82f35a",
   "fd5dd85e799b62a4"
  ],
+ "whip": [
+  "e23db23650651fed",
+  "be37d9b596aa0ff3",
+  "51006ecee0e9e099",
+  "cbc3069b5360337d"
+ ],
  "body-fall": [
   "3d654cf7ea218c45",
   "d41644fef73aee8f",
@@ -749,6 +779,12 @@
   "737379371e8324c7",
   "a68822650ed08aac"
  ],
+ "cannon": [
+  "51a6debf2f3ee961",
+  "e32f1052c86ab634",
+  "4530c302e907be1d",
+  "b9c6c6375883b7cf"
+ ],
  "grenade-launch": [
   "a208c9c47ece7064",
   "1b367ec87255cbfb",
@@ -900,10 +936,10 @@
   "00295d89a64bf565"
  ],
  "harp": [
-  "e0ed6e1e40da5f81",
-  "b27873882edeecbc",
-  "38195777f94398ca",
-  "1b914c2e7653f23d"
+  "4cc5ced7faaeb18c",
+  "0a71e3116d0531ed",
+  "87285dd347c28b37",
+  "17dd10f9fca71916"
  ],
  "alarm": [
   "63786a2a4e3d1f93",
@@ -1103,6 +1139,12 @@
   "6339fe5e22baf5e8",
   "f93481faffbcc54e"
  ],
+ "ladder": [
+  "b421a367f244ac52",
+  "da76176b300c18d4",
+  "a98dc77f922cf9d6",
+  "1a00f9fd387d8b35"
+ ],
  "machine": [
   "3fc5e76b797695a6",
   "f3b43d0b850d2c53",
@@ -1120,6 +1162,12 @@
   "37354685f00fbfdd",
   "94f33d7db05af231",
   "80732eea76dd80e9"
+ ],
+ "fire-loop": [
+  "6e1c60d77d68f721",
+  "b71959cbf6ba497f",
+  "48827f2aaabd800b",
+  "6bfdc2a25a45ef44"
  ],
  "whoosh": [
   "13a52f8884c7fc69",
@@ -1211,6 +1259,12 @@
   "ca377daa2f01f49a",
   "22abb9f475597bb9"
  ],
+ "swim": [
+  "41c1090141ce1f80",
+  "623de313e118d9d8",
+  "8fd38b8fd5ad6a37",
+  "4cadba49f9ae6508"
+ ],
  "ignite": [
   "febcf31897f5ac15",
   "dc7b9a1a2a4447eb",
@@ -1289,6 +1343,24 @@
   "23d7a05993616dfd",
   "6147a85c57e57954"
  ],
+ "owl-hoot": [
+  "a92413e20dae75cc",
+  "5f731af91053011e",
+  "cc27d9453f45b614",
+  "b91ba4ab879beb1f"
+ ],
+ "snake-hiss": [
+  "2d66618363c3685d",
+  "45db9f2fd33edf67",
+  "bf1e47d22c586ccc",
+  "f8409b8f8ce98261"
+ ],
+ "wolf-howl": [
+  "0ead34131cb6813f",
+  "46f43cd3e38b5059",
+  "04d8287da51819cd",
+  "4fdcd33d468e987e"
+ ],
  "cat-meow": [
   "fbc01c50c5f2171e",
   "5960354652505879",
@@ -1306,6 +1378,12 @@
   "0c9813483ed99d2d",
   "afd99dcad47379cd",
   "5ca2fd320296f43a"
+ ],
+ "cricket-loop": [
+  "7f0169ea04111dd2",
+  "99dff586d62b486f",
+  "0260c5c25de8afc7",
+  "cf69dcdc91c50c40"
  ],
  "thunder-far": [
   "87c9aaab933aa8e8",
@@ -1457,6 +1535,48 @@
   "f48bade1c6e43486",
   "bacb153926d44ebc"
  ],
+ "gear-shift": [
+  "c8a3bda0c995443e",
+  "52b69d9d8aa5a617",
+  "a17d7b028a6beeb9",
+  "a3ca8f40b9984016"
+ ],
+ "horn-truck": [
+  "150e3314a2aaae28",
+  "7b899365a0f68339",
+  "1ce36477d28c2c8a",
+  "05855c8af0574894"
+ ],
+ "car-door": [
+  "aad074b9f417c5b8",
+  "9ed3d920ca3bbded",
+  "2dee07b88f6977a1",
+  "df4a21a66c54a1ca"
+ ],
+ "backup-beep": [
+  "2d6ce0f99749e6f9",
+  "6e82f08f35f677fa",
+  "7b6e34f6bcd38332",
+  "00cb65d77ca2286f"
+ ],
+ "car-pass": [
+  "2cb2d2062ff23461",
+  "661818b101a5300e",
+  "810928425745e867",
+  "ca7cba9d8024fb6e"
+ ],
+ "engine-stop": [
+  "333696fa3b0f8e5e",
+  "365a2145a27651b6",
+  "db431cb2f11c1638",
+  "f546b248ccf0ce9f"
+ ],
+ "tire-skid": [
+  "41a4f0f3eab39ee9",
+  "bf35261b9d0a15ed",
+  "9945667a3b3471da",
+  "15eedb0adbedceea"
+ ],
  "race-light": [
   "71ed6712a1a91996",
   "fcb21208af803e64",
@@ -1553,6 +1673,24 @@
   "9b2956a4ea87780f",
   "50164bd65e65a54c"
  ],
+ "hammer-hit": [
+  "8d66a2b3a310cd2e",
+  "c41f04ccf3882b37",
+  "c064eb8e341dfaa4",
+  "608dea434ac65a3a"
+ ],
+ "saw-cut": [
+  "2d36268462b53f07",
+  "b014003771805475",
+  "ba099cde881633b5",
+  "601d13706fb1b5db"
+ ],
+ "drill": [
+  "ee910f31a69f3321",
+  "bc07c4c86510734f",
+  "18d75a0ef717a092",
+  "0c5608b0137d6db5"
+ ],
  "fish-bite": [
   "b421008b70be17d7",
   "5feb74da4dc1e4a2",
@@ -1642,5 +1780,41 @@
   "408a73ea43915d93",
   "cc491161e7b6d1ed",
   "9215a4244dfa1f29"
+ ],
+ "whistle": [
+  "655628d931bf54d6",
+  "a20b1f1c7e690044",
+  "34941ce858f4d200",
+  "2bf37b901f72e2b5"
+ ],
+ "bounce": [
+  "1c95ec136b89b606",
+  "b46a7c33308faf11",
+  "67a54c4e4c47ba6e",
+  "1dbd99967303c1a4"
+ ],
+ "ball-kick": [
+  "151b76d758a4492a",
+  "1c1fd12be7cf573f",
+  "fac5b0702583dc8e",
+  "d26e289a1add57af"
+ ],
+ "net-swish": [
+  "e1e31c86fc42a410",
+  "fcb65e5f67bcfdd3",
+  "5dfa01cd1d6e67ea",
+  "383c8817a7f69047"
+ ],
+ "crowd-cheer": [
+  "953b305ff505f339",
+  "27109e2505485027",
+  "cdf454eb5434c6a6",
+  "ba49a7fa1022992b"
+ ],
+ "racquet": [
+  "8fe373423ed7038d",
+  "6049d719e09e97f2",
+  "2a01f065e8f624ba",
+  "292b19b294ae45f0"
  ]
 }
