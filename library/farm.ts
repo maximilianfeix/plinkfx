@@ -83,6 +83,36 @@ export default def("farm", {
       { wave: "noise", lp: 2000, at: 0.5, a: 0.002, d: 0.12, shape: -4, gain: 0.3 },
     ],
   }],
+  "hammer-hit": ["Hammer strikes a nail", {
+    varyF: 2,
+    varyG: 1.5,
+    layers: [
+      { wave: "noise", bp: 2200, q: 1.2, a: 0.001, d: 0.012, shape: -5, gain: 0.35 },
+      { wave: "metal", freq: 900, bp: 2400, q: 1.2, a: 0.001, d: 0.22, shape: -3, gain: 0.4 },
+      { wave: "modal", freq: 170, modes: [1, 2.32, 4.25, 6.63], a: 0.001, d: 0.28, shape: -3, drive: 1.2, gain: 1 },
+      { wave: "pink", lp: 1200, lpTo: 350, a: 0.001, h: 0.03, d: 0.18, shape: -3, drive: 1.5, gain: 0.85 },
+      { wave: "noise", bp: 320, q: 2, a: 0.001, d: 0.14, shape: -4, drive: 1, gain: 0.7 },
+    ],
+  }],
+  "saw-cut": ["Hand saw, two strokes through wood", {
+    varyF: 2,
+    layers: [
+      { wave: "noise", bp: 1700, q: 1.8, a: 0.02, h: 0.12, d: 0.04, shape: -3, gain: 0.8 },
+      { wave: "crunch", freq: 80, bp: 2100, q: 0.8, a: 0.02, h: 0.12, d: 0.04, gain: 0.3 },
+      { wave: "modal", freq: 190, modes: [1, 2.32, 4.25], a: 0.01, d: 0.12, shape: -4, gain: 0.25 },
+      { wave: "noise", bp: 1400, q: 1.6, at: 0.28, a: 0.02, h: 0.14, d: 0.05, shape: -3, gain: 0.7 },
+      { wave: "crunch", freq: 70, bp: 1800, q: 0.8, at: 0.28, a: 0.02, h: 0.14, d: 0.05, gain: 0.28 },
+    ],
+  }],
+  drill: ["Power drill, a short burst", {
+    vary: 0.25,
+    varyF: 1.5,
+    layers: [
+      { wave: "saw", freq: 85, to: 150, sweep: 0.08, lp: 1600, drive: 1.4, a: 0.03, h: 0.32, d: 0.12, shape: -3 },
+      { wave: "noise", bp: 2400, q: 1.5, a: 0.04, h: 0.3, d: 0.1, gain: 0.32 },
+      { wave: "square", freq: 62, lp: 380, a: 0.02, h: 0.32, d: 0.1, gain: 0.28 },
+    ],
+  }],
   "fish-bite": ["Bobber dips: something is biting!", {
     vary: 0.3,
     layers: [

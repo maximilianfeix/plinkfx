@@ -96,6 +96,15 @@ They are never used for text, and never fill anything larger than a chip.
 | Jingles | `--c-jingle` | `#2F8F8A` |
 | Doors & mechanics | `--c-mechanic` | `#6F6F6F` |
 | World | `--c-world` | `#3B7EA1` |
+| Creatures | `--c-creature` | `#8A6D3B` |
+| Nature | `--c-nature` | `#5F8A3A` |
+| Cards & casino | `--c-card` | `#A83A4F` |
+| Vehicles | `--c-vehicle` | `#56677A` |
+| Horror | `--c-horror` | `#5C2D3D` |
+| Farm & crafting | `--c-farm` | `#9C8A2E` |
+| Sci-fi & tech | `--c-scifi` | `#2B93A8` |
+| Puzzle | `--c-puzzle` | `#B95FA6` |
+| Sports | `--c-sports` | `#2F6F4E` (`#6AAF8A` on dark) |
 
 ### The accent rule
 

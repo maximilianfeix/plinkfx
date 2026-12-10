@@ -39,6 +39,7 @@
   --c-farm: #9c8a2e;
   --c-scifi: #2b93a8;
   --c-puzzle: #b95fa6;
+  --c-sports: #2f6f4e;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -60,6 +61,7 @@
     --c-mechanic: #8f8f8f;
     --c-vehicle: #7a8b9e;
     --c-horror: #8e4a5e;
+    --c-sports: #6aaf8a;
     color-scheme: dark;
   }
 }
@@ -326,6 +328,9 @@ h1 {
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 0.5rem 1rem;
   align-items: start;
+  position: sticky;
+  top: 0;
+  z-index: 4;
   padding: 0.7rem var(--gutter);
   background: var(--paper);
   border-block: 1px solid var(--line);
@@ -365,8 +370,11 @@ h1 {
 }
 .chips {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   gap: 0.35rem;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
 }
 .chips button {
   font-size: 0.82rem;
@@ -462,6 +470,7 @@ i {
 [data-cat="farm"] { --sw: var(--c-farm); }
 [data-cat="scifi"] { --sw: var(--c-scifi); }
 [data-cat="puzzle"] { --sw: var(--c-puzzle); }
+[data-cat="sports"] { --sw: var(--c-sports); }
 
 /* ---------- grid ---------- */
 .layout {
@@ -503,12 +512,58 @@ i {
   text-overflow: ellipsis;
   padding-right: 0.9rem;
 }
+.tile .meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-width: 0;
+}
 .tile .cat {
   font-size: 0.72rem;
   color: var(--muted);
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
+  min-width: 0;
+}
+.tile .len {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.section-h {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.65rem;
+  margin: 0.9rem 0 0;
+  padding: 0.1rem 0 0.35rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.grid > .section-h:first-child {
+  margin-top: 0;
+}
+.section-h b,
+.section-h .blurb {
+  font-weight: 400;
+  color: var(--muted);
+}
+.section-h b {
+  font-variant-numeric: tabular-nums;
+}
+.section-h .blurb {
+  font-size: 0.75rem;
+}
+@media (min-width: 800px) {
+  .section-h .blurb {
+    margin-left: auto;
+  }
 }
 /* a small pixel play mark: says "this plays" where the pointer is, and on the current tile */
 .tile::after {
@@ -1067,6 +1122,7 @@ pre .s {
   .panel.open .more svg {
     transform: rotate(180deg);
   }
+  #any,
   .takes [data-take],
   #p-roll,
   .tabs button,

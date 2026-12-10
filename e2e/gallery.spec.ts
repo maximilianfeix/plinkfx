@@ -47,6 +47,33 @@ test("search and category filter", async ({ page }) => {
   await expect(page.locator(".tile:not([hidden])")).toHaveCount(10);
 });
 
+test("categories are grouped until a search flattens them", async ({ page }) => {
+  await page.goto("./");
+  const cats = (await page.locator("#chips button").count()) - 1;
+  await expect(page.locator(".section-h")).toHaveCount(cats);
+  await expect(page.locator(".section-h").first()).toContainText("UI");
+  await page.locator("#search").fill("laser");
+  await expect(page.locator(".section-h:visible")).toHaveCount(0);
+  await expect(page.locator(".tile:not([hidden])")).toHaveCount(3);
+});
+
+test("surprise plays one visible sound", async ({ page }) => {
+  await page.goto("./");
+  await page.locator("#any").click();
+  await expect(page.locator(".tile.playing")).toHaveCount(1);
+});
+
+test("zzfx tab prints an array or says why it cannot", async ({ page }) => {
+  await page.goto("./#hover");
+  await page.locator('#p-body [data-tab="zzfx"]').click();
+  await expect(page.locator("#p-code")).toContainText("zzfx(...[");
+  await expect(page.locator("#p-code")).toContainText("not faithful");
+  await page.goto("./#coin");
+  await page.locator('#p-body [data-tab="zzfx"]').click();
+  await expect(page.locator("#p-code")).toContainText("not faithful");
+  await expect(page.locator("#p-code")).not.toContainText("zzfx(...");
+});
+
 test("favourite pads play and select their sound", async ({ page }) => {
   await page.goto("./");
   await page.locator('.pad[data-pad="laser"]').click();

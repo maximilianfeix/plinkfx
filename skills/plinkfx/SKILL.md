@@ -26,12 +26,13 @@ picture back), `measure_sound` and `check_sound`. They take a catalogue name or 
 
 ## 1. Start from the catalogue
 
-274 sounds in 21 categories already exist and are tuned (four of them seamless loops). Reuse before you invent.
+303 sounds in 22 categories already exist and are tuned (six of them seamless loops). Reuse before you invent.
 
 ```bash
 npx plinkfx list               # all sounds: name, category, description
-npx plinkfx list mechanic      # one category: ui pickup jump hit explosion powerup shoot footstep magic alert jingle mechanic world creature nature card vehicle horror farm scifi puzzle
+npx plinkfx list mechanic      # one category: ui pickup jump hit explosion powerup shoot footstep magic alert jingle mechanic world creature nature card vehicle horror farm scifi puzzle sports
 npx plinkfx show door-heavy    # the parameter object
+npx plinkfx zzfx tap           # closest ZzFXMicro array, when the sound is one oscillator
 ```
 
 If a sound is close, copy its object and change it. Pick the nearest sound as your **reference** for step 3.

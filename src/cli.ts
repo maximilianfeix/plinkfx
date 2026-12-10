@@ -5,6 +5,7 @@
  *   plinkfx list [category]
  *   plinkfx show <name>
  *   plinkfx render <name|file.json|'{json}'> [-o out.wav] [--png out.png] [--variant n] [--rate 48000]
+ *   plinkfx zzfx <name|file.json|'{json}'>   closest ZzFXMicro array; exit 1 if it would drop part of the sound
  *   plinkfx check <names...|file.json|file.wav> | --all [--json] [--cat c | --target lufs]
  *   plinkfx mcp                 MCP server on stdio (src/mcp.ts)
  *   plinkfx measure <name|file.json|file.wav> [--like <name>] [--json]
@@ -20,6 +21,7 @@ import { wav } from "./core/wav.ts";
 import { measure, type Measurement } from "./meter.ts";
 import { audit, LIMITS } from "./audit.ts";
 import { picture } from "./png.ts";
+import { formatZzfx, translateZzfx } from "./zzfx.ts";
 import { serve } from "./mcp.ts";
 import * as shared from "./shared.ts";
 import { catalog, soundOf } from "./shared.ts";
@@ -116,6 +118,10 @@ else if (!cmd || flags.help || cmd == "help")
       --variant n   take 0-3 (default 0; files are named name-1..4 like export)
       --rate hz     sample rate (default 48000)
       --png f.png   also draw its waveform and spectrogram
+  plinkfx zzfx <sound>                        closest ZzFXMicro array, for a 1 kB player
+                                              one oscillator, no filters. Exit 1 if that would drop
+                                              part of the sound (the reason is on stderr; a usable
+                                              array, when there is one, is still printed)
   plinkfx check <sound...|file.wav> | --all [--json]
                                               find clicks, cut tails, DC, clipping, padding, loudness off target
       --cat c       judge loudness against this category (catalogue sounds default to their own)
@@ -154,6 +160,17 @@ else if (cmd == "list") {
   const m = measure(x, sr);
   if (typeof flags.png == "string") writeOut(flags.png, picture(x, sr, `${label}  ${m.duration.toFixed(2)} s  ${f1(m.lufsMax)} lufs  ${f1(m.truePeak)} dbtp`));
   console.log(`${out}  ${m.duration.toFixed(2)} s, ${f1(m.lufsMax)} LUFS, peak ${f1(m.truePeak)} dBTP${typeof flags.png == "string" ? `\n${flags.png}  waveform + spectrogram` : ""}`);
+} else if (cmd == "zzfx") {
+  if (!pos[0]) die("zzfx needs a sound: a name, a .json file, or inline JSON");
+  const { sound, label } = load(pos[0]),
+    r = translateZzfx(sound);
+  // The array alone goes to stdout, so it can be pasted. Reasons go to stderr.
+  if (r.values) console.log(formatZzfx(r.values));
+  for (const m of r.notes) console.error(`plinkfx: note: ${m}`);
+  if (r.drops.length || !r.values) {
+    console.error(`plinkfx: not a faithful ZzFX translation of ${label}: ${r.drops.join("; ") || "nothing to map"}`);
+    process.exitCode = 1;
+  }
 } else if (cmd == "measure") {
   const arg = pos[0];
   let m: Measurement;

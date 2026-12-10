@@ -33,6 +33,7 @@ export const CATEGORIES = {
   farm: { title: "Farm & crafting", target: -17 },
   scifi: { title: "Sci-fi & tech", target: -18 },
   puzzle: { title: "Puzzle", target: -17 },
+  sports: { title: "Sports", target: -16 },
 } as const;
 export type Category = keyof typeof CATEGORIES;
 

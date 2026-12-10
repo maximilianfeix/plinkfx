@@ -58,6 +58,68 @@ export default def("vehicle", {
       { wave: "sine", freq: 90, to: 45, a: 0.001, d: 0.2, shape: -5, gain: 0.6 },
     ],
   }],
+  "gear-shift": ["Gear change: a clunk, then the revs dip and climb", {
+    vary: 0.3,
+    layers: [
+      { wave: "saw", freq: 95, to: 48, sweep: 0.1, lp: 700, drive: 1.2, a: 0.008, d: 0.1, shape: -4, gain: 0.5 },
+      { wave: "noise", bp: 480, q: 2, at: 0.07, a: 0.001, d: 0.04, shape: -5, drive: 1 },
+      { wave: "modal", freq: 170, modes: [1, 2.2, 3.9], at: 0.07, a: 0.001, d: 0.1, shape: -5, gain: 0.55 },
+      { wave: "saw", freq: 46, to: 120, sweep: 0.32, at: 0.13, lp: 900, kt: 0.5, drive: 1.3, a: 0.02, h: 0.12, d: 0.22, shape: -3 },
+    ],
+  }],
+  "horn-truck": ["Low air horn, two blasts", {
+    vary: 0.08,
+    layers: [
+      { wave: "saw", freq: 155, bp: 650, q: 1.6, drive: 1.6, a: 0.02, h: 0.32, d: 0.08, shape: -3 },
+      { wave: "square", freq: 233, bp: 900, q: 1.2, drive: 1, a: 0.02, h: 0.32, d: 0.08, shape: -3, gain: 0.4 },
+      { wave: "saw", freq: 155, bp: 650, q: 1.6, drive: 1.6, at: 0.52, a: 0.02, h: 0.48, d: 0.1, shape: -3 },
+      { wave: "square", freq: 233, bp: 900, q: 1.2, drive: 1, at: 0.52, a: 0.02, h: 0.48, d: 0.1, shape: -3, gain: 0.4 },
+    ],
+  }],
+  "car-door": ["Car door slams", {
+    varyF: 2,
+    varyG: 1,
+    layers: [
+      { wave: "noise", hp: 2200, a: 0.001, d: 0.01, shape: -6, gain: 0.45 },
+      { wave: "modal", freq: 95, modes: [1, 2.1, 3.5, 5.4], a: 0.001, d: 0.2, shape: -4, drive: 1 },
+      { wave: "pink", lp: 480, a: 0.001, d: 0.12, shape: -5, drive: 1.4, gain: 0.75 },
+      { wave: "noise", bp: 1600, q: 1.5, at: 0.035, a: 0.001, d: 0.04, shape: -5, gain: 0.28 },
+    ],
+  }],
+  "backup-beep": ["Reversing alarm: two beeps", {
+    vary: 0.04,
+    layers: [
+      { wave: "square", freq: 1240, a: 0.006, h: 0.16, d: 0.04, shape: 1, lp: 3800 },
+      { wave: "square", freq: 1240, at: 0.36, a: 0.006, h: 0.16, d: 0.04, shape: 1, lp: 3800 },
+    ],
+  }],
+  "car-pass": ["A car drives past: the pitch rises, then falls", {
+    vary: 0.25,
+    varyF: 2,
+    layers: [
+      { wave: "saw", freq: 70, to: 150, sweep: 0.32, lp: 850, kt: 0.5, drive: 1.1, a: 0.04, d: 0.28, shape: -3 },
+      { wave: "saw", freq: 155, to: 62, sweep: 0.45, at: 0.28, lp: 700, kt: 0.5, drive: 1, a: 0.02, d: 0.42, shape: -3, gain: 0.85 },
+      { wave: "noise", bp: 700, bpTo: 1900, q: 1, a: 0.06, h: 0.2, d: 0.3, shape: -3, gain: 0.4 },
+      { wave: "brown", lp: 240, a: 0.04, h: 0.25, d: 0.35, gain: 0.32 },
+    ],
+  }],
+  "engine-stop": ["Engine sputters and dies", {
+    vary: 0.3,
+    layers: [
+      { wave: "saw", freq: 58, to: 26, curve: 2, lp: 550, vib: [8, 1.2], drive: 1.4, a: 0.01, h: 0.28, d: 0.22, shape: -3 },
+      { wave: "brown", lp: 280, a: 0.01, h: 0.25, d: 0.18, gain: 0.35 },
+      ...[0.16, 0.28, 0.4].map((at, i) => ({ wave: "saw" as const, freq: 42, to: 22, lp: 400, at, a: 0.004, d: 0.055, shape: -4, drive: 1.6, gain: 0.45 - i * 0.1 })),
+    ],
+  }],
+  "tire-skid": ["Short locked-brake skid: grit, then a chirp", {
+    vary: 0.45,
+    varyF: 2,
+    layers: [
+      { wave: "brown", lp: 650, a: 0.012, d: 0.22, shape: -4, drive: 1, gain: 0.65 },
+      { wave: "noise", bp: 850, q: 1.6, a: 0.015, h: 0.07, d: 0.1, shape: -3, gain: 0.75 },
+      { wave: "noise", bp: 2600, q: 7, at: 0.05, a: 0.02, h: 0.06, d: 0.08, shape: -3, gain: 0.4 },
+    ],
+  }],
   "race-light": ["Start-light beep (ready, set): play three times then countdown-go", {
     vary: 0.02,
     layers: [
